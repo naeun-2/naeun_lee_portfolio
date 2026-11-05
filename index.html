@@ -1,501 +1,894 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>이나은 | Naeun Lee — Process, Data &amp; Intelligence</title>
- <meta name="description" content="Naeun Lee, Process Modeling Engineer and Data Scientist. Connecting chemical and biological engineering with machine learning, MLOps and practical web applications.">
- <meta name="theme-color" content="#101e2c">
- <meta property="og:title" content="Naeun Lee — Process, Data &amp; Intelligence">
- <meta property="og:description" content="From complex processes to practical intelligence. Explore selected work in predictive modeling, optimization and engineering tools.">
- <meta property="og:type" content="website">
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
- <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
- <link rel="stylesheet" href="styles.css">
- <script defer src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이나은 포트폴리오 | Naeun Lee Portfolio</title>
+    <meta name="description" content="Naeun Lee — Process Modeling Engineer and Data Scientist. Hybrid ML, MLOps, multimodal modeling and AI-assisted engineering tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+    <style>
+        /* 글로벌 스타일 — 밝고 트렌디한 "데이터 랩" 테마 */
+        :root {
+            --paper: #F4F7FC;
+            --card: #FFFFFF;
+            --ink: #14213D;
+            --ink-soft: #5B6B8C;
+            --line: #E3E9F5;
+
+            --blue: #2F6FED;
+            --blue-soft: #E8F0FE;
+            --amber: #FFC93D;
+            --amber-soft: #FFF6DC;
+            --teal: #00B8A9;
+            --teal-soft: #DFF9F5;
+            --coral: #FF6B6A;
+            --coral-soft: #FFE8E7;
+
+            /* 하위호환용 별칭 (기존 코드에서 참조하는 변수명 유지) */
+            --bg-color: var(--paper);
+            --yellow: var(--amber);
+            --green: var(--teal);
+            --text-color: var(--ink);
+            --highlight-bg: var(--blue-soft);
+
+            --font-display: 'Space Grotesk', 'Pretendard Variable', 'Pretendard', sans-serif;
+            --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'Pretendard Variable', monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(circle, rgba(47,111,237,0.10) 1px, transparent 1.2px);
+            background-size: 26px 26px;
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            min-width: 0;
+            width:95%;
+            max-width: 1600px;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        a { color: var(--blue); }
+
+        :focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* 우측 상단 다국어 선택 바 (화면 고정, 다른 콘텐츠와 겹치지 않도록 fixed 처리) */
+        .top-bar {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            display: flex;
+            gap: 4px;
+            z-index: 1000;
+            background: var(--card);
+            padding: 5px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            box-shadow: 0 6px 20px rgba(20,33,61,0.08);
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: background-color 0.15s, transform 0.15s;
+        }
+        .lang-btn:hover { transform: translateY(-1px); }
+        .lang-btn.active {
+            background: var(--blue);
+            box-shadow: 0 4px 12px rgba(47,111,237,0.35);
+        }
+
+
+        #mode-selection { max-width: 1240px; margin: 80px auto 50px; }
+        .intro-topline { display:flex; justify-content:space-between; gap:16px; color:var(--ink-soft); font:.7rem var(--font-mono); letter-spacing:.12em; margin-bottom:18px; }
+        .intro-film { position:relative; isolation:isolate; overflow:hidden; border-radius:22px; background:#14213D; color:#fff; padding:38px 44px 24px; }
+        .intro-film::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px); background-size:56px 56px; }
+        .film-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; color:#b9c7dc; font:.68rem var(--font-mono); letter-spacing:.08em; }
+        .film-label { display:flex; align-items:center; gap:10px; }
+        .film-label::before { content:""; width:5px; height:5px; border-radius:50%; background:#83dece; }
+        .film-controls { display:flex; gap:8px; }
+        .film-control { border:1px solid #ffffff35; border-radius:6px; background:transparent; color:inherit; padding:9px 12px; cursor:pointer; font:inherit; transition:background .2s; }
+        .film-control:hover { background:#ffffff0c; }
+        .film-stage { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:center; gap:10px; min-height:440px; }
+        .film-scenes { min-width:0; }
+        .film-scene { display:none; padding:38px 0 22px; }
+        .film-scene.active { display:block; }
+        .film-kicker { color:#83dece; font:.72rem var(--font-mono); letter-spacing:.12em; animation:scene-enter .6s ease both; }
+        .film-title { font-family:var(--font-display); font-size:clamp(2rem,3.8vw,3.25rem); line-height:1.22; letter-spacing:-.045em; margin:22px 0; font-weight:600; animation:scene-enter .8s cubic-bezier(.2,.7,.2,1) both; }
+        .film-title em { display:inline-block; font-style:normal; color:#83dece; animation:scene-enter .9s .1s cubic-bezier(.2,.7,.2,1) both; }
+        .film-copy { color:#c4cee1; font-size:.96rem; line-height:1.85; max-width:580px; word-break:keep-all; animation:scene-enter .8s .15s ease both; }
+        .film-path { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:28px; animation:scene-enter .8s .25s ease both; }
+        .film-node { color:#d3dcec; padding:6px 0; font:.68rem var(--font-mono); }
+        .film-node.accent { color:#83dece; }
+        .film-arrow { color:#83dece; font-size:.85rem; }
+        .film-footnote { color:#a9b8d3; font-size:.72rem; line-height:1.8; margin:12px 0 0; max-width:540px; animation:scene-enter .8s .3s ease both; }
+        .film-visual { position:relative; min-width:0; align-self:stretch; display:flex; align-items:center; }
+        .film-index { position:absolute; top:12px; right:0; font:5rem var(--font-display); letter-spacing:-.08em; color:#ffffff09; user-select:none; }
+        .process-art { width:100%; overflow:visible; }
+        .art-guide { fill:none; stroke:#ffffff14; stroke-width:1; }
+        .art-orbit { transform-origin:220px 220px; animation:orbit 65s linear infinite; }
+        .art-orbit.reverse { animation-direction:reverse; animation-duration:85s; }
+        .art-wire { fill:none; stroke:#83dece; stroke-width:1.2; stroke-dasharray:3 9; animation:flow-travel 12s linear infinite; }
+        .art-fine { fill:none; stroke:#83dece; stroke-width:1.4; }
+        .art-node { fill:#14213D; stroke:#83dece; stroke-width:1; }
+        .art-label { fill:#c4cee1; font:10px var(--font-mono); letter-spacing:1px; }
+        .art-small { fill:#9eadc7; font:8px var(--font-mono); letter-spacing:1px; }
+        .art-title { fill:#edf5ff; font:58px var(--font-display); letter-spacing:-4px; }
+        .art-signal { fill:#83dece; animation:signal 3.5s ease-in-out infinite; }
+        .art-signal.delayed { animation-delay:1.5s; }
+        .art-scene { display:none; }
+        .intro-film[data-scene="0"] .art-domain, .intro-film[data-scene="1"] .art-prediction, .intro-film[data-scene="2"] .art-application { display:inline; }
+        .art-reveal { stroke-dasharray:600; stroke-dashoffset:600; animation:line-draw 2.5s .15s ease forwards; }
+        .art-cursor { animation:cursor-travel 8s ease-in-out infinite alternate; }
+        .scene-nav { display:flex; gap:24px; border-top:1px solid #ffffff20; margin-top:12px; }
+        .scene-step { position:relative; flex:1; border:0; background:transparent; color:#a9b8d3; padding:18px 0 8px; text-align:left; cursor:pointer; font:.68rem var(--font-mono); letter-spacing:.04em; }
+        .scene-step::before { content:""; position:absolute; top:-1px; left:0; width:100%; height:1px; background:#83dece; transform:scaleX(0); transform-origin:left; transition:transform .55s ease; }
+        .scene-step[aria-pressed="true"] { color:#83dece; }
+        .scene-step[aria-pressed="true"]::before { transform:scaleX(1); }
+        .intro-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:24px 0 18px; }
+        .intro-note { color:var(--ink-soft); line-height:1.7; margin:0; }
+        .intro-film.is-paused *, .intro-film.is-paused *::before, .intro-film.is-paused *::after { animation-play-state:paused; }
+        .intro-film.is-paused :is(.film-kicker, .film-title, .film-title em, .film-copy, .film-path, .film-footnote) { animation:none; }
+        .intro-film.is-paused .art-reveal { animation:none; stroke-dashoffset:0; }
+        @keyframes scene-enter { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes signal { 50% { opacity:.3; } }
+        @keyframes orbit { to { transform:rotate(360deg); } }
+        @keyframes flow-travel { to { stroke-dashoffset:-240; } }
+        @keyframes line-draw { to { stroke-dashoffset:0; } }
+        @keyframes cursor-travel { from { transform:translateX(0); } to { transform:translateX(205px); } }
+        @media (max-width:1000px) {
+            .intro-film { padding:30px; }
+            .film-title { font-size:clamp(2rem,4vw,2.9rem); }
+            .film-stage { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+        }
+        @media (max-width:700px) {
+            .container { width:100%; padding:14px; }
+            .intro-film { padding:24px 22px 18px; border-radius:18px; }
+            .intro-topline { font-size:.58rem; flex-wrap:wrap; gap:8px; }
+            .film-meta { font-size:.6rem; }
+            .film-control { padding:8px 9px; }
+            .film-stage { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+            .film-scene { padding:32px 0 8px; }
+            .film-title { font-size:clamp(1.8rem,7.4vw,3rem); margin:18px 0; }
+            .film-copy { font-size:.9rem; line-height:1.8; }
+            .film-path { margin-top:18px; gap:8px; }
+            .film-node { font-size:.6rem; }
+            .film-footnote { font-size:.65rem; }
+            .film-visual { align-self:center; width:min(100%,270px); margin:-4px 0 -12px; }
+            .film-index { font-size:3.8rem; top:4px; }
+            .scene-nav { gap:12px; margin-top:8px; }
+            .scene-step { font-size:.58rem; line-height:1.6; }
+            .info-grid { grid-template-columns:1fr; row-gap:8px; overflow-wrap:anywhere; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+            .art-reveal { stroke-dashoffset:0; }
+        }
+
+        /* 3. 포트폴리오 본문 화면 */
+        #portfolio-view {
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 40px;
+            box-sizing:border-box;
+            box-shadow: none;
+            margin: 90px auto 60px;
+            max-width: 1180px;
+        }
+
+        .tabs {
+            display: flex; gap: 4px; background: var(--paper); border: 1px solid var(--line);
+            border-radius: 14px; padding: 5px; margin-bottom: 30px; flex-wrap: wrap;
+        }
+        .tab-btn {
+            flex: 1; padding: 11px 10px; font-size: clamp(0.76rem,1.6vw,0.95rem); font-weight: 700; cursor: pointer;
+            font-family: var(--font-display);
+            background: transparent; color: var(--ink-soft); border: none; border-radius: 10px;
+            white-space:normal; word-break:keep-all; line-height:1.25;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .tab-btn:hover { color: var(--ink); }
+        .tab-btn.active {
+            background: var(--card); color: var(--blue);
+            box-shadow: 0 2px 10px rgba(20,33,61,0.1);
+        }
+
+        .tab-content { display: none; min-height:75vh;}
+        .tab-content.active { display: block; animation: fadeIn 0.35s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 {
+            font-family: var(--font-display); border-left: none; padding-left: 0; color: var(--ink);
+            margin-bottom: 22px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em;
+            display: flex; align-items: center; gap: 12px;
+        }
+        h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--blue); display: inline-block; transform: rotate(45deg); }
+        h3 {
+            font-family: var(--font-display); color: var(--ink); margin-top: 30px; border-bottom: 1px solid var(--line);
+            padding-bottom: 8px; font-size: 1.15rem; font-weight: 700;
+        }
+        
+        .info-grid { display: grid; grid-template-columns: 150px 1fr; row-gap: 14px; margin-bottom: 24px; font-size: 1.02rem;}
+        .info-label { font-weight: 700; color: var(--ink-soft); font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.02em; text-transform: uppercase; align-self: center; }
+        
+        .skill-badge {
+            display: inline-block; background: var(--paper); padding: 7px 15px; margin: 4px; border-radius: 20px;
+            font-size: 0.88rem; border: 1px solid var(--line); font-weight: 600; color: var(--ink); font-family: var(--font-mono);
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .skill-badge:hover { border-color: var(--blue); color: var(--blue); }
+        .skill-category { margin-bottom: 15px; }
+        .skill-category-title { font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; font-size: 0.92rem; }
+        
+        .exp-card {
+            border: 1px solid var(--line); border-radius: 16px; box-shadow: none; padding: 24px;
+            margin-bottom: 18px; background-color: var(--paper);
+            transition: border-color 0.15s;
+        }
+        .exp-card.current { background-color: var(--paper); border: 1px solid var(--line); }
+        .exp-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; margin-bottom: 4px; color: var(--ink); }
+        .exp-company { font-size: 1rem; color: var(--blue); margin-bottom: 14px; font-weight: 600; }
+        .exp-period { color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; font-family: var(--font-mono); }
+        .exp-bullet { margin-left: 18px; margin-bottom: 9px; line-height: 1.65; position: relative; padding-left: 5px; color: #333;}
+        .exp-bullet::before { content: "—"; position: absolute; left: -18px; color: var(--blue); font-weight: 700; }
+        
+        /* 네비게이션 제어 버튼 그룹 */
+        .nav-btn-container {
+            display: flex;
+            justify-content: space-between;
+            width:100%;
+            margin-top: 34px;
+            gap: 15px;
+        }
+        .nav-next-btn {
+            background: var(--ink); color: white; border: none; padding: 13px 30px;
+            border-radius: 10px; cursor: pointer; font-weight: 700; font-family: var(--font-display); font-size: 1rem;
+            box-shadow: none; transition: background-color 0.15s;
+        }
+        .nav-next-btn:hover { background: #243858; }
+        .nav-next-btn:active { transform: translateY(0); }
+        .back-home-btn { 
+            background: var(--card); border: 1px solid var(--line); padding: 13px 25px; color: var(--ink);
+            border-radius: 10px; cursor: pointer; font-weight: 700; font-family: var(--font-display); font-size: 1rem;
+        }
+        .back-home-btn:hover { border-color: var(--ink); }
+
+        /* 다국어 표시 전용 선택자 */
+        .lang-en { display: none; }
+        .pub-link { color: var(--blue); text-decoration: underline; font-weight: 600; cursor: pointer; }
+        .pub-link:hover { color: var(--ink); }
+
+        /* 프로젝트 카드 (Data-Driven Modeling / Pipeline / Personal Project 탭) */
+        .proj-card {
+            border: 1px solid var(--line); border-radius: 16px; box-shadow: none; padding: 26px;
+            margin-bottom: 20px; background-color: var(--paper);
+            transition: border-color 0.15s;
+        }
+        .proj-card:hover { border-color: #bcc8dc; }
+        .proj-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+        .proj-title-wrap { display: flex; align-items: center; gap: 12px; }
+        .proj-icon {
+            font-size: 1.25rem; line-height: 1; width: 40px; height: 40px; display: flex; align-items: center;
+            justify-content: center; background: var(--card); border: 1px solid var(--line); border-radius: 11px; flex-shrink: 0;
+        }
+        .proj-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+        .proj-period { color: var(--blue); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; white-space: nowrap; background: var(--blue-soft); border: 1px solid #cfe0fd; padding: 4px 11px; border-radius: 20px; }
+        .proj-summary { color: var(--ink-soft); font-size: 1rem; margin: 10px 0 18px; line-height: 1.6; }
+        .proj-section { margin-top: 14px; }
+        .proj-label {
+            display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em;
+            text-transform: uppercase; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 6px; margin-bottom: 7px;
+        }
+        .proj-text { margin: 0; line-height: 1.65; color: #333; padding-left: 2px; }
+        .stat-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .stat-badge {
+            background: var(--teal-soft); border: 1px solid #b7ede6; border-radius: 10px; padding: 8px 14px;
+            font-weight: 700; font-family: var(--font-mono); font-size: 0.88rem; color: #00776c;
+        }
+        .tech-tags { margin-top: 12px; }
+        .tech-tag {
+            display: inline-block; background: var(--card); border: 1px solid var(--line); color: var(--ink-soft);
+            font-size: 0.8rem; font-family: var(--font-mono); padding: 4px 11px; border-radius: 20px; margin: 3px 4px 0 0;
+        }
+        .section-divider { border: none; border-top: 1px dashed var(--line); margin: 32px 0; }
+
+        /* 파이프라인 흐름도 (텍스트/이모지 기반 간이 다이어그램) */
+        .flow-diagram {
+            display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; background: var(--paper);
+            border: 1px solid var(--line); border-radius: 18px; padding: 24px 16px; margin: 20px 0 26px;
+        }
+        .flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; width: 128px; }
+        .flow-step .flow-icon {
+            font-size: 1.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 50%;
+            width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+            box-shadow: 0 4px 12px rgba(20,33,61,0.08);
+        }
+        .flow-step .flow-label { font-size: 0.82rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+        .flow-arrow { font-size: 1.3rem; color: var(--blue); font-weight: bold; }
+
+        @media (max-width: 700px){
+            #portfolio-view { padding: 24px; border-radius: 18px; }
+            .tab-btn{
+                font-size:0.85rem;
+                padding:10px 5px;
+            }
+            .flow-arrow { transform: rotate(90deg); }
+        }
+    </style>
 </head>
 <body>
 
-<a class="skip-link" href="#work"><span class="lang-ko">본문으로 건너뛰기</span><span class="lang-en">Skip to selected work</span></a>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="#home" aria-label="Naeun Lee home"><span class="brand-mark">n<span>l</span>.</span><span class="brand-name">NAEUN LEE<span>PROCESS / DATA / INTELLIGENCE</span></span></a>
- <nav class="primary-nav" aria-label="Main navigation"><a href="#work"><span class="lang-ko">프로젝트</span><span class="lang-en">Selected work</span></a><a href="#about"><span class="lang-ko">소개</span><span class="lang-en">About</span></a><a href="#research"><span class="lang-ko">연구</span><span class="lang-en">Research</span></a></nav>
- <div class="header-actions">
-<div class="language-switch" role="group" aria-label="Language">
-<button id="btn-ko" aria-pressed="true" lang="ko">KR</button><span aria-hidden="true">/</span><button id="btn-en" aria-pressed="false" lang="en">EN</button>
-</div>
-<a class="header-contact" href="#contact"><span class="lang-ko">연락하기</span><span class="lang-en">Let’s talk</span> <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-<div class="scroll-progress" aria-hidden="true"></div></header>
-<main>
- <section class="hero" id="home" aria-labelledby="hero-title"><div class="hero-grid wrap">
-<div class="hero-story">
-<p class="eyebrow hero-eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> ENGINEERING INTELLIGENCE</p>
-<p class="hero-name"><span class="lang-ko">이나은 · Naeun Lee</span><span class="lang-en">Naeun Lee · 이나은</span></p>
-<h1 id="hero-title">
-<span class="lang-ko">데이터에<br><em>방향을 더하다.</em></span><span class="lang-en">Data, with<br><em>direction.</em></span>
-</h1>
-<p class="hero-description"><span class="lang-ko">공정을 이해하는 시선으로 데이터를 읽고,<br>머신러닝과 엔지니어링으로 쓰임을 만듭니다.</span><span class="lang-en">I turn process knowledge into predictive models,<br>and predictive models into tools people can use.</span></p>
-<p class="hero-role">PROCESS MODELING ENGINEER <span>/</span> DATA SCIENTIST</p>
-<div class="hero-actions">
-<a class="button button-mint" href="#work"><span class="lang-ko">프로젝트 살펴보기</span><span class="lang-en">Explore selected work</span> <span aria-hidden="true">↘</span></a><a class="text-link" href="#about"><span class="lang-ko">저에 대해 더 알아보기</span><span class="lang-en">A little about me</span> <span aria-hidden="true">↗</span></a>
-</div>
-</div>
- <div class="hero-art" aria-hidden="true">
-<div class="art-corner art-corner-a"></div>
-<div class="art-corner art-corner-b"></div>
-<span class="art-top">DOMAIN KNOWLEDGE → PRACTICAL INTELLIGENCE</span><canvas id="intelligence-canvas"></canvas><div class="art-center-mark">+</div>
-<div class="art-bottom">
-<span id="art-label">01 / PROCESS SYSTEMS</span><span>CONCEPTUAL STUDY</span>
-</div>
-</div>
- <div class="hero-caption">
-<span class="caption-index" aria-hidden="true">01—03</span><p id="scene-caption"><span class="lang-ko">복잡한 시스템에서 의미 있는 구조를 찾습니다.</span><span class="lang-en">Finding meaningful structure in complex systems.</span></p>
-</div>
- <div class="hero-controls">
-<div class="scene-nav" role="group" aria-label="Introduction scenes">
-<button class="scene-step" aria-pressed="true" data-scene="0"><span>01</span> <span class="lang-ko">이해하다</span><span class="lang-en">Understand</span></button><button class="scene-step" aria-pressed="false" data-scene="1"><span>02</span> <span class="lang-ko">예측하다</span><span class="lang-en">Predict</span></button><button class="scene-step" aria-pressed="false" data-scene="2"><span>03</span> <span class="lang-ko">구현하다</span><span class="lang-en">Build</span></button>
-</div>
-<button class="motion-toggle" id="motion-toggle" aria-pressed="false"><span class="pause-icon" aria-hidden="true">Ⅱ</span><span class="motion-label"><span class="lang-ko">모션 정지</span><span class="lang-en">Pause motion</span></span></button>
-</div>
- </div>
-<div class="hero-bottom wrap">
-<span>CJ CHEILJEDANG BIO · SUWON, KR</span><a href="#work"><span class="lang-ko">아래로 스크롤</span><span class="lang-en">SCROLL TO EXPLORE</span> <span aria-hidden="true">↓</span></a><span>CHEMICAL &amp; BIOLOGICAL ENGINEERING</span>
-</div></section>
- <div class="discipline-strip"><div class="wrap">
-<span>PROCESS MODELING</span><span class="strip-cross" aria-hidden="true">+</span><span>MACHINE LEARNING</span><span class="strip-cross" aria-hidden="true">+</span><span>USEFUL APPLICATIONS</span>
-</div></div>
- <section id="work" class="section wrap"><div class="section-heading reveal">
-<p class="eyebrow">01 / SELECTED WORK</p>
-<div class="heading-row">
-<h2>
-<span class="lang-ko">아이디어를,<br><em>실제의 도구로.</em></span><span class="lang-en">Ideas, made<br><em>useful.</em></span>
-</h2>
-<p><span class="lang-ko">예측 모델에서 사용자 경험까지.<br>도메인 지식과 기술을 연결한 프로젝트입니다.</span><span class="lang-en">From predictive models to user experiences.<br>A selection of work connecting domain knowledge with technology.</span></p>
-</div>
-</div>
- <div class="project-toolbar">
-<div class="project-filters" role="group" aria-label="Filter projects">
-<button data-filter="all" aria-pressed="true"><span class="lang-ko">전체</span><span class="lang-en">All work</span></button><button data-filter="modeling" aria-pressed="false"><span class="lang-ko">모델링</span><span class="lang-en">Modeling</span></button><button data-filter="platforms" aria-pressed="false"><span class="lang-ko">플랫폼</span><span class="lang-en">Platforms</span></button><button data-filter="personal" aria-pressed="false"><span class="lang-ko">개인 프로젝트</span><span class="lang-en">Personal</span></button>
-</div>
-<span class="project-count" aria-live="polite">08 / PROJECTS</span>
-</div>
- <div class="featured-projects">
-<article class="featured-project reveal" data-category="modeling" id="project-1">
-  <div class="project-visual visual-ml">
-<div class="visual-meta">
-<span>01 / PREDICTIVE SYSTEMS</span><span>↗</span>
-</div>
-<svg viewbox="0 0 600 390" fill="none" aria-hidden="true">
- <defs><pattern id="diagram-grid" width="30" height="30" patternunits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#142b3124"></circle></pattern></defs>
- <rect width="600" height="390" fill="url(#diagram-grid)"></rect>
- <g stroke="#173f45" stroke-width="1.1"><path d="M64 270H536M64 270V85" opacity=".3"></path><path d="M65 249C121 244 133 175 202 174S279 112 345 114S429 67 535 66" stroke-width="2"></path><path d="M65 256C130 248 157 214 224 216S327 155 386 158S482 119 535 116" stroke-dasharray="4 7" opacity=".45"></path></g>
- <g fill="#173f45"><circle cx="202" cy="174" r="4"></circle><circle cx="345" cy="114" r="4"></circle><circle cx="470" cy="78" r="4"></circle></g>
- <g font-family="monospace" font-size="10" fill="#254c52"><text x="64" y="54">C(t)</text><text x="503" y="291">TIME →</text></g>
- <g fill="#edf5f1" stroke="#7f9f97"><rect x="63" y="322" width="112" height="38" rx="3"></rect><rect x="222" y="322" width="112" height="38" rx="3"></rect><rect x="381" y="322" width="154" height="38" rx="3"></rect></g>
- <path d="M175 341H222M334 341H381" stroke="#254c52"></path>
- <g font-family="monospace" font-size="10" fill="#173f45" text-anchor="middle"><text x="119" y="345">CONDITIONS</text><text x="278" y="345">MODEL 1 → 2</text><text x="458" y="345">CONCENTRATION(t)</text></g>
-</svg><div class="visual-caption">
-<span class="lang-ko">구조를 설명하기 위한 개념도</span><span class="lang-en">Conceptual illustration of the system</span>
-</div>
-</div>
-  <div class="project-story">
-<p class="eyebrow">01 / HYBRID ML · MLOPS</p>
-<h3>
-<span class="lang-ko">두 단계 농도 예측 &amp; MLOps</span><span class="lang-en">Two-stage prediction &amp; MLOps</span>
-</h3>
-<p class="project-intro"><span class="lang-ko">공정 조건을 입력받아 세 가지 지표의 시간별 농도를 예측하는 모델과 웹 플랫폼</span><span class="lang-en">A web platform and models predicting concentration over time for three indicators from process conditions</span></p>
-<p class="project-status"><span class="status-dot"></span><span class="lang-ko">추가학습 · 배포 준비 중</span><span class="lang-en">Further training · deployment in progress</span></p>
-<div class="project-metrics">
-<div>
-<strong>3</strong><span><span class="lang-ko">예측 지표</span><span class="lang-en">target indicators</span></span>
-</div>
-<div>
-<strong>&gt; 0.9</strong><span>R² · <span class="lang-ko">파이프라인 검증</span><span class="lang-en">pipeline validation</span></span>
-</div>
-<div>
-<strong>12<small>%</small></strong><span><span class="lang-ko">평균 오차율</span><span class="lang-en">mean error rate</span></span>
-</div>
-</div>
-  <p class="validation-note"><span class="lang-ko">31배치: 학습 23 · 검증 8. 두 모델을 연결한 최종 시간 t의 예측 농도와 실제 농도를 비교했습니다.</span><span class="lang-en">31 batches: 23 training · 8 validation. Evaluation compares the combined pipeline’s final concentration prediction with the actual value at time t.</span></p>
-  <details class="case-details"><summary><span class="lang-ko">프로젝트 자세히 보기</span><span class="lang-en">Explore the case study</span><span class="plus" aria-hidden="true">+</span></summary><div class="detail-content">
-<div class="detail-section">
-<h4>
-<span class="lang-ko">모델 구조</span><span class="lang-en">Architecture</span>
-</h4>
-<p><span class="lang-ko">공정 조건 → Model 1 → Model 2의 입력 예측 → 시간별 농도 데이터로 구축한 회귀 모델(Model 2) → 시간 t의 농도 예측. 세 지표 각각에 대해 두 단계 모델을 구성했습니다.</span><span class="lang-en">Process conditions → Model 1 → predicted inputs for Model 2 → regression model trained on concentration-over-time data → concentration at time t. Built a separate two-stage model for each of three indicators.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">구현</span><span class="lang-en">Implementation</span>
-</h4>
-<p><span class="lang-ko">AI 보조 개발로 데이터 관리, 모델 추가학습, 모델 이력 관리, 예측, SHAP 분석을 연결한 엔드투엔드 웹 플랫폼을 구축했습니다.</span><span class="lang-en">Used AI-assisted development to build an end-to-end web platform connecting data management, model retraining, model history, prediction and SHAP analysis.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">검증 결과 및 진행 상태</span><span class="lang-en">Validation &amp; status</span>
-</h4>
-<p><span class="lang-ko">총 31배치를 학습 23배치·검증 8배치로 분리했습니다. 두 모델을 연결한 최종 시간 t의 예측 농도와 실제 농도를 비교한 검증 결과 R² &gt; 0.9, 평균 오차율 12%. 추가학습을 위한 데이터를 확보 중이며 배포 준비 중입니다.</span><span class="lang-en">Split 31 batches into 23 training and 8 validation batches. Validation compares the combined pipeline’s final predicted concentration with the actual concentration at time t: R² &gt; 0.9 and mean error rate 12%. Collecting additional data for further training; deployment is in progress.</span></p>
-</div>
-<ul class="tech-list" aria-label="Technologies">
-<li>Hybrid ML</li>
-<li>Regression</li>
-<li>MLOps</li>
-<li>SHAP</li>
-<li>Git</li>
-</ul>
-</div></details>
-</div>
- </article><article class="featured-project reveal" data-category="platforms" id="project-2">
-  <div class="project-visual visual-flow">
-<div class="visual-meta">
-<span>02 / ENGINEERING TOOLS</span><span>↗</span>
-</div>
-<svg viewbox="0 0 600 390" fill="none" aria-hidden="true">
- <defs><pattern id="flow-grid" width="24" height="24" patternunits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#14213d21"></circle></pattern></defs>
- <rect width="600" height="390" fill="url(#flow-grid)"></rect>
- <g stroke="#173f45" stroke-width="1.2"><path d="M164 190H228Q244 190 244 174V124Q244 108 260 108H310M244 190V264Q244 280 260 280H310M425 108H460Q477 108 477 124V264Q477 280 460 280H425M477 194H531"></path></g>
- <g fill="#f7faf7" stroke="#9eb1a9"><rect x="58" y="164" width="106" height="52" rx="5"></rect><rect x="310" y="82" width="115" height="52" rx="5"></rect><rect x="310" y="254" width="115" height="52" rx="5"></rect><circle cx="531" cy="194" r="18"></circle></g>
- <g fill="#173f45" font-family="monospace" font-size="11" text-anchor="middle"><text x="111" y="195">PROCESS</text><text x="367" y="113">BALANCE</text><text x="367" y="285">LOCAL LLM</text><text x="531" y="198">↗</text></g>
- <g fill="#173f45"><circle cx="164" cy="190" r="3"></circle><circle cx="310" cy="108" r="3"></circle><circle cx="310" cy="280" r="3"></circle></g>
- <g font-family="monospace" font-size="9" fill="#526a63"><text x="58" y="52">CONNECTED WORKFLOWS</text><text x="58" y="349">NODE-BASED INTERFACE / LOCAL LLM / ACCESS CONTROL</text></g>
-</svg><div class="visual-caption">
-<span class="lang-ko">구조를 설명하기 위한 개념도</span><span class="lang-en">Conceptual illustration of the system</span>
-</div>
-</div>
-  <div class="project-story">
-<p class="eyebrow">02 / WEB APPLICATION · LOCAL LLM</p>
-<h3>
-<span class="lang-ko">물질수지 흐름도 웹 도구</span><span class="lang-en">Material balance, reimagined</span>
-</h3>
-<p class="project-intro"><span class="lang-ko">물질수지 흐름도를 자동 생성하는 웹 프로토타입</span><span class="lang-en">A web prototype that automatically generates material-balance flowcharts</span></p>
-<p class="project-status"><span class="status-dot"></span><span class="lang-ko">프로토타입 · 피드백 수집 준비 중</span><span class="lang-en">Prototype · preparing for feedback</span></p>
-<div class="project-metrics">
-<div>
-<strong>Node UI</strong><span><span class="lang-ko">직관적인 공정 흐름</span><span class="lang-en">Visual process workflows</span></span>
-</div>
-<div>
-<strong>Local LLM</strong><span><span class="lang-ko">코드 기반 RAG</span><span class="lang-en">Codebase-grounded RAG</span></span>
-</div>
-</div>
+    <div class="top-bar">
+        <button class="lang-btn active" id="btn-ko" onclick="setLanguage('ko')" title="한국어">🇰🇷</button>
+        <button class="lang-btn" id="btn-en" onclick="setLanguage('en')" title="English">🇺🇸</button>
+    </div>
 
-  <details class="case-details"><summary><span class="lang-ko">프로젝트 자세히 보기</span><span class="lang-en">Explore the case study</span><span class="plus" aria-hidden="true">+</span></summary><div class="detail-content">
-<div class="detail-section">
-<h4>
-<span class="lang-ko">구현</span><span class="lang-en">Implementation</span>
-</h4>
-<p><span class="lang-ko">AI 보조 개발로 웹 도구를 구축하고, n8n 스타일의 노드 기반 UI로 물질수지 흐름을 다루는 사용자 경험을 개선했습니다.</span><span class="lang-en">Built the web tool with AI-assisted development and improved the flowchart workflow with an n8n-inspired node-based UI.</span></p>
+    <div class="container">
+        
+        <main id="mode-selection">
+            <div class="intro-topline"><span>NAEUN LEE / PORTFOLIO</span><span>PROCESS × DATA × APPLICATION</span></div>
+            <section class="intro-film" data-scene="0" aria-label="Naeun Lee introduction">
+                <div class="film-meta"><span class="film-label">NAEUN / IN MOTION</span><div class="film-controls"><button class="film-control" id="motion-toggle" onclick="toggleMotion()" aria-pressed="false"></button><button class="film-control" onclick="selectScene(0)">↺ <span class="lang-ko">처음부터</span><span class="lang-en">Replay</span></button></div></div>
+<div class="film-stage"><div class="film-scenes"><div class="film-scene active" id="scene-0" aria-hidden="false"><div class="film-kicker">01 / DOMAIN → DATA</div><h1 class="film-title"><span class="lang-ko">공정을 이해하고,<br><em>데이터로 답합니다.</em></span><span class="lang-en">Understanding processes.<br><em>Answering with data.</em></span></h1><p class="film-copy"><span class="lang-ko">이나은 · 공정모델링 엔지니어 / 데이터 사이언티스트<br>화공·바이오 도메인 지식과 머신러닝으로 제조 현장의 문제를 풉니다.</span><span class="lang-en">Naeun Lee · Process Modeling Engineer / Data Scientist<br>Connecting chemical and biological engineering with machine learning to solve manufacturing problems.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Chemical & Bio Engineering</span><span class="film-arrow">→</span><span class="film-node">Process Data</span><span class="film-arrow">→</span><span class="film-node accent">ML</span></div><p class="film-footnote">Ajou University → University of Nebraska–Lincoln → LanzaTech → CJ CheilJedang BIO</p></div>
+<div class="film-scene" id="scene-1" aria-hidden="true"><div class="film-kicker">02 / DATA → PREDICTION</div><h1 class="film-title"><span class="lang-ko">공정 조건에서<br><em>시간별 농도 예측까지.</em></span><span class="lang-en">From process conditions<br><em>to concentration over time.</em></span></h1><p class="film-copy"><span class="lang-ko">세 가지 지표별로 두 단계 모델을 연결하고, 데이터 관리부터 재학습·모델 이력·예측·SHAP 분석까지 웹에서 이어지도록 만들었습니다.</span><span class="lang-en">Built two-stage models for three indicators and connected data management, retraining, model history, prediction and SHAP analysis in a web platform.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Conditions → Model 1</span><span class="film-arrow">→</span><span class="film-node">Model 2 + time t</span><span class="film-arrow">→</span><span class="film-node accent">Concentration(t)</span></div><p class="film-footnote"><span class="lang-ko">R² > 0.9 · 평균 오차율 12% · 8배치 검증 / 추가 데이터 확보·배포 준비 중</span><span class="lang-en">R² > 0.9 · Mean error rate 12% · 8 validation batches / more data and deployment in progress</span></p></div>
+<div class="film-scene" id="scene-2" aria-hidden="true"><div class="film-kicker">03 / MODEL → TOOL</div><h1 class="film-title"><span class="lang-ko">모델을 넘어,<br><em>사용하는 도구로.</em></span><span class="lang-en">Beyond a model.<br><em>A tool people can use.</em></span></h1><p class="film-copy"><span class="lang-ko">AI 보조 개발로 물질수지 흐름도 자동 생성 웹 도구를 구축했습니다. 노드 기반 UI, 로컬 LLM·RAG, 사용자 로그와 차등 권한을 함께 구현했습니다.</span><span class="lang-en">Used AI-assisted development to build a material-balance flowchart web tool with a node-based UI, local LLM and RAG, user logs and differentiated access permissions.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Material Balance</span><span class="film-arrow">→</span><span class="film-node">Node-based UI</span><span class="film-arrow">→</span><span class="film-node accent">User Feedback</span></div><p class="film-footnote"><span class="lang-ko">프로토타입 · 사용자 피드백 수집 준비 중</span><span class="lang-en">Prototype · Preparing to gather user feedback</span></p></div>
 </div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">LLM 및 사용자 권한</span><span class="lang-en">LLM &amp; access</span>
-</h4>
-<p><span class="lang-ko">코드 내용을 참조하는 로컬 LLM·RAG를 적용하고, 사용자 로그 기록과 사용자별 차등 권한을 구현했습니다.</span><span class="lang-en">Integrated a local LLM with RAG over the codebase, user activity logs and differentiated access permissions.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">진행 상태</span><span class="lang-en">Status</span>
-</h4>
-<p><span class="lang-ko">현재 프로토타입 단계로 사용자 반응을 수집하기 위한 과정을 진행 중입니다.</span><span class="lang-en">Currently a prototype; preparing to collect user feedback.</span></p>
-</div>
-<ul class="tech-list" aria-label="Technologies">
-<li>Material Balance</li>
-<li>Node-based UI</li>
-<li>Local LLM</li>
-<li>RAG</li>
-<li>Access Control</li>
-<li>Git</li>
-</ul>
-</div></details>
-</div>
- </article>
-</div>
-<div class="project-archive">
-<article class="archive-project reveal" data-category="modeling" id="project-3"><details><summary><span class="archive-number">03</span><span class="archive-heading"><span class="archive-title"><span class="lang-ko">멀티모달 이미지 분석</span><span class="lang-en">Multimodal image analysis</span></span><span class="archive-subtitle"><span class="lang-ko">현미경 이미지 분석을 기반으로 제품 함량을 예측하는 딥러닝 모델 개발</span><span class="lang-en">Deep learning model that predicts product content from microscope image analysis</span></span></span><span class="archive-category">MODELING</span><span class="plus" aria-hidden="true">+</span></summary><div class="archive-content">
-<p class="project-status"><span class="lang-ko">이미지 + 정형 데이터</span><span class="lang-en">Images + tabular features</span> · Jan 2025 - Present</p>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">문제 정의</span><span class="lang-en">The problem</span>
-</h4>
-<p><span class="lang-ko">현재 공정에서는 제품 함량을 실시간으로 파악할 방법이 없어 분석에 2~3일의 리드타임이 소요됨. 공정 개발 및 최적 제어를 위해 공정 중 함량을 신속히 파악할 필요가 있음.</span><span class="lang-en">The existing process has no way to measure product content in real time — lab analysis requires a 2–3 day lead time — despite a clear need for in-process content visibility to support process development and optimal control.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">목표</span><span class="lang-en">The objective</span>
-</h4>
-<p><span class="lang-ko">실제 공정에 적용 가능한 오차 수준의 예측 모델 개발</span><span class="lang-en">Build a predictive model with error levels acceptable for real production use</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">역할 및 접근</span><span class="lang-en">My role &amp; approach</span>
-</h4>
-<p><span class="lang-ko">이미지 데이터 수집부터 모델 구축·배포까지 전 과정을 단독으로 담당. 미생물 함량에 따른 형태학적 변화를 기반으로 면적, 종횡비(aspect ratio), 구형도 등 정량적 특징을 추출하고, 이미지 전처리를 통해 제한된 데이터셋에서의 과적합 위험을 최소화함. 최종적으로 추출한 특징 데이터와 이미지 데이터를 결합한 멀티모달 구조를 설계함.</span><span class="lang-en">Owned the project end-to-end, from image data collection through model development and deployment. Quantified morphological changes correlated with microbial content by extracting features such as area, aspect ratio, and circularity, and applied image preprocessing to reduce overfitting risk on a limited dataset. Designed a multi-modal architecture that fuses these engineered features with raw image data.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">결과</span><span class="lang-en">The outcome</span>
-</h4>
-<p><span class="lang-ko">단일 모델 대비 성능 약 20% 향상, R-squared 0.95 수준의 모델을 구축·배포함. 분석 리드타임을 분 단위로 단축시켜 공정 전환 시점의 정밀도를 높이고 제조원가 절감에 기여함.</span><span class="lang-en">Achieved roughly a 20% performance improvement over a single-modality baseline, with R-squared ≈ 0.95, and deployed the model to production — reducing analysis lead time from days to minutes, improving the precision of process-transition timing, and contributing to lower manufacturing costs.</span></p>
-</div>
-</div></details></article><article class="archive-project reveal" data-category="modeling" id="project-4"><details><summary><span class="archive-number">04</span><span class="archive-heading"><span class="archive-title"><span class="lang-ko">제조공정 최적화</span><span class="lang-en">Manufacturing optimization</span></span><span class="archive-subtitle"><span class="lang-ko">생산량, 수율, 수요 및 재고를 고려해 단일 라인의 매출이익을 극대화하는 가변형 제조공정 최적화 모델 개발에 참여</span><span class="lang-en">Contributed to a flexible manufacturing process optimization model that maximizes a single production line's operating margin under production volume, yield, demand, and inventory constraints</span></span></span><span class="archive-category">MODELING</span><span class="plus" aria-hidden="true">+</span></summary><div class="archive-content">
-<p class="project-status"><span class="lang-ko">시뮬레이션 기반 결과</span><span class="lang-en">Simulation-based results</span> · Oct 2024 - Aug 2025</p>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">문제 정의</span><span class="lang-en">The problem</span>
-</h4>
-<p><span class="lang-ko">하나의 공장에서 여러 제품을 생산성·수요·재고를 복합적으로 고려해 최적 일정으로 생산할 수 있는 방법이 부재함.</span><span class="lang-en">No existing method allowed a single plant producing multiple products to generate an optimal production schedule that jointly accounts for productivity, demand, and inventory.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">목표</span><span class="lang-en">The objective</span>
-</h4>
-<p><span class="lang-ko">공정 수율 및 제조원가 예측 모델과 수요·재고 모델을 통합한 공정 최적화 모델 구축</span><span class="lang-en">Build an optimization model that integrates process-yield and manufacturing-cost prediction with demand and inventory models</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">역할 및 접근</span><span class="lang-en">My role &amp; approach</span>
-</h4>
-<p><span class="lang-ko">공정 로직 간 연결성을 검토하고 수요·재고 수식을 정립하여 최적해를 도출함. 기존에 개발되어 온 단일공정 모델들을 통합하고, Bonmin 오픈소스 솔버 기반으로 최적화 알고리즘을 구축함.</span><span class="lang-en">Reviewed dependencies across process logic and formulated the demand/inventory equations used to derive the optimal solution. Integrated previously developed single-process models and built the optimization algorithm on the open-source Bonmin solver.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">결과</span><span class="lang-en">The outcome</span>
-</h4>
-<p><span class="lang-ko">과거 경영계획 대비 시뮬레이션 결과 약 30%의 매출이익 개선 효과를 확인함. 현재 모델 고도화 및 향후 경영계획 수립에 활용하기 위해 진행 중.</span><span class="lang-en">Simulation against historical business plans showed an estimated ~30% improvement in operating margin. The model is being refined further for use in future business planning.</span></p>
-</div>
-</div></details></article><article class="archive-project reveal" data-category="modeling" id="project-5"><details><summary><span class="archive-number">05</span><span class="archive-heading"><span class="archive-title"><span class="lang-ko">실시간 공정 지표 예측</span><span class="lang-en">Real-time indicator prediction</span></span><span class="archive-subtitle"><span class="lang-ko">화학 반응에 의해 변화하는 농도를 실시간으로 예측할 수 있는 ML 모델 구축</span><span class="lang-en">ML model that predicts, in real time, reaction-driven concentration changes during processing</span></span></span><span class="archive-category">MODELING</span><span class="plus" aria-hidden="true">+</span></summary><div class="archive-content">
-<p class="project-status"><span class="lang-ko">제품 개발에 활용 중</span><span class="lang-en">In use for product development</span> · Feb 2025 - Jul 2025</p>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">문제 정의</span><span class="lang-en">The problem</span>
-</h4>
-<p><span class="lang-ko">개발 중인 제품의 공정 중 변화하는 농도를 실시간으로 예측할 방법이 부재함. 타겟 농도에서 정확히 공정을 전환하려면 실시간 농도 예측이 필수적임.</span><span class="lang-en">No method existed to predict, in real time, how concentration changes over the course of the process for a product under development — real-time prediction is essential for switching process stages precisely at the target concentration.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">역할 및 접근</span><span class="lang-en">My role &amp; approach</span>
-</h4>
-<p><span class="lang-ko">온도, pH, conductivity 등 실시간 측정이 가능한 지표를 기반으로 주요 피처를 추출하고, feature engineering을 통해 모델 성능과 강건성(robustness)을 향상시킴.</span><span class="lang-en">Extracted key features from real-time-measurable indicators such as temperature, pH, and conductivity, and applied feature engineering to improve model performance and robustness.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">결과</span><span class="lang-en">The outcome</span>
-</h4>
-<p><span class="lang-ko">R-squared 0.98 수준의 고성능 모델을 구축·배포함. 현재 제품 개발에 활용 중이며, 향후 현장 적용을 위한 시스템 구축을 계획 중.</span><span class="lang-en">Built and deployed a high-performance model (R-squared ≈ 0.98), currently in use for product development, with plans to build out a system for on-site deployment.</span></p>
-</div>
-</div></details></article><article class="archive-project reveal" data-category="platforms" id="project-6"><details><summary><span class="archive-number">06</span><span class="archive-heading"><span class="archive-title"><span class="lang-ko">글로벌 공장 데이터 파이프라인</span><span class="lang-en">Plant data, connected</span></span><span class="archive-subtitle"><span class="lang-ko">과거 및 실시간 데이터를 조회·분석할 수 있는 엔드투엔드 파이프라인 구축</span><span class="lang-en">Built an end-to-end pipeline for querying and analyzing both historical and real-time data</span></span></span><span class="archive-category">PLATFORMS</span><span class="plus" aria-hidden="true">+</span></summary><div class="archive-content">
-<p class="project-status"><span class="lang-ko">현장 확산 · 웹 플랫폼 개발 중</span><span class="lang-en">Rollout · web platform in progress</span> · Jan 2026 - Present</p>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">문제 정의</span><span class="lang-en">The problem</span>
-</h4>
-<p><span class="lang-ko">해외 공장별로 데이터 관리 방식이 상이하여 연구원들이 효율적으로 데이터에 접근할 방법이 부재하였음.</span><span class="lang-en">Data was managed inconsistently across overseas plants, and researchers had no efficient way to access it.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">목표</span><span class="lang-en">The objective</span>
-</h4>
-<p><span class="lang-ko">현장 서버 API를 연동해 실시간 데이터를 통합 조회할 수 있는 환경을 구축하고, 보고서 자동 생성 프로그램을 배포함.</span><span class="lang-en">Create a unified environment for real-time data access by integrating on-site server APIs, and deploy an automated report-generation tool.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">역할 및 접근</span><span class="lang-en">My role &amp; approach</span>
-</h4>
-<p><span class="lang-ko">API를 통한 데이터 추출 및 분석, 보고서 자동 생성 파이프라인을 구축함. 해당 기능을 사용할 수 있는 GUI를 구성하여 배포 준비를 완료함.</span><span class="lang-en">Built the data extraction/analysis and automated report-generation pipeline via API integration, and designed a companion GUI so the tool would be ready for deployment.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">결과</span><span class="lang-en">The outcome</span>
-</h4>
-<p><span class="lang-ko">개발된 기능의 현장 확산 전개 및 웹 플랫폼 개발이 진행 중. 향후 AI/ML 및 LLM 기반 분석을 위한 데이터 자산화 기반으로 활용할 계획.</span><span class="lang-en">Rollout across sites and development of a companion web platform are currently underway. The pipeline is intended to serve as the data foundation for future AI/ML and LLM-based analysis.</span></p>
-</div>
-<ul class="tech-list" aria-label="Technologies">
-<li>REST API</li>
-<li>Automated Reporting</li>
-<li>GUI</li>
-<li>Data Integration</li>
-</ul>
-</div></details></article><article class="archive-project reveal" data-category="personal" id="project-7"><details><summary><span class="archive-number">07</span><span class="archive-heading"><span class="archive-title"><span class="lang-ko">주식 퀀트 스크리닝</span><span class="lang-en">Quantitative stock screening</span></span><span class="archive-subtitle"><span class="lang-ko">재무제표 분석을 기반으로 저평가된 주식을 추출하는 알고리즘 구축</span><span class="lang-en">Built an algorithm that screens undervalued stocks based on financial-statement analysis</span></span></span><span class="archive-category">PERSONAL</span><span class="plus" aria-hidden="true">+</span></summary><div class="archive-content">
-<p class="project-status"><span class="lang-ko">개인 프로젝트</span><span class="lang-en">Personal project</span></p>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">접근 방법</span><span class="lang-en">The approach</span>
-</h4>
-<p><span class="lang-ko">DART 및 Yahoo Finance API를 활용해 국내외 주식의 최근 4분기 재무 데이터(ROE, ROA, PBR 등)를 추출함. 저평가 주식 필터링 기준을 설정하고 다중 지표 순위 시스템을 구축하였으며, 지표별 순위를 평균화하여 최적 투자 대상을 선정함.</span><span class="lang-en">Extracted trailing four-quarter financial data (ROE, ROA, PBR, etc.) for domestic and international stocks via the DART and Yahoo Finance APIs, defined undervaluation screening criteria, and built a multi-factor ranking system that averages per-metric rankings to select optimal investment targets.</span></p>
-</div>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">결과</span><span class="lang-en">The outcome</span>
-</h4>
-<p><span class="lang-ko">약 15~20%의 수익 창출</span><span class="lang-en">Achieved an approximate 15–20% return</span></p>
-</div>
-<ul class="tech-list" aria-label="Technologies">
-<li>DART API</li>
-<li>Yahoo Finance API</li>
-<li>Multi-Factor Ranking</li>
-</ul>
-</div></details></article><article class="archive-project reveal" data-category="personal" id="project-8"><details><summary><span class="archive-number">08</span><span class="archive-heading"><span class="archive-title"><span class="lang-ko">클라우드 자동매매 파이프라인</span><span class="lang-en">Cloud trading automation</span></span><span class="archive-subtitle"><span class="lang-ko">규칙 기반 로직으로 24시간 자동 매매되는 암호화폐 투자 파이프라인 구축</span><span class="lang-en">Built a rule-based, 24/7 automated cryptocurrency trading pipeline</span></span></span><span class="archive-category">PERSONAL</span><span class="plus" aria-hidden="true">+</span></summary><div class="archive-content">
-<p class="project-status"><span class="lang-ko">개인 프로젝트</span><span class="lang-en">Personal project</span></p>
-<div class="detail-section">
-<h4>
-<span class="lang-ko">접근 방법</span><span class="lang-en">The approach</span>
-</h4>
-<p><span class="lang-ko">AWS 기반 24시간 가동 가능한 클라우드 인프라를 구축하고, Binance API를 활용한 선물 자동 매수·매도 시스템을 개발함. 개인 API Key 기반 보안 관리 체계와 자동화된 거래 로직을 구현함.</span><span class="lang-en">Built cloud infrastructure on AWS for continuous 24/7 operation, developed an automated futures buy/sell system using the Binance API, and implemented secure personal API-key management alongside the automated trading logic.</span></p>
-</div>
-<ul class="tech-list" aria-label="Technologies">
-<li>AWS</li>
-<li>Binance API</li>
-<li>Automated Trading</li>
-<li>Cloud Infrastructure</li>
-</ul>
-</div></details></article>
-</div>
- </section>
- <section class="expertise" id="expertise"><div class="wrap">
-<div class="expertise-heading reveal">
-<p class="eyebrow">THE WAY I WORK</p>
-<h2>
-<span class="lang-ko">분야를 연결하면,<br><em>다른 답이 보입니다.</em></span><span class="lang-en">Better answers live<br><em>between disciplines.</em></span>
-</h2>
-</div>
-<div class="expertise-grid">
- <div class="expertise-item reveal">
-<span class="expertise-number">01 / DOMAIN</span><h3>
-<span class="lang-ko">공정의 언어를 이해합니다.</span><span class="lang-en">Start with the process.</span>
-</h3>
-<p><span class="lang-ko">화공·바이오 배경으로 공정의 맥락을 이해하고, 데이터로 풀어야 할 문제를 정의합니다.</span><span class="lang-en">Chemical and biological engineering provide the context to ask the right questions of industrial data.</span></p>
-<ul>
-<li>Process &amp; metabolic modeling</li>
-<li>Linear programming · CPLEX</li>
-<li>Numerical optimization · FBA</li>
-</ul>
-</div>
- <div class="expertise-item reveal">
-<span class="expertise-number">02 / MODEL</span><h3>
-<span class="lang-ko">데이터에서 구조를 찾습니다.</span><span class="lang-en">Find the signal.</span>
-</h3>
-<p><span class="lang-ko">정형 데이터와 이미지, 시간의 흐름을 연결합니다. 해석과 검증까지 생각하며 예측 모델을 만듭니다.</span><span class="lang-en">Connect tabular data, images and time. Build predictive models with interpretation and validation in mind.</span></p>
-<ul>
-<li>Python · Pandas · NumPy</li>
-<li>Scikit-learn · PyTorch · CNN</li>
-<li>Multimodal learning · SHAP</li>
-</ul>
-</div>
- <div class="expertise-item reveal">
-<span class="expertise-number">03 / APPLICATION</span><h3>
-<span class="lang-ko">사용할 수 있게 연결합니다.</span><span class="lang-en">Make it usable.</span>
-</h3>
-<p><span class="lang-ko">AI 보조 개발로 반복 업무와 모델 운영을 웹 도구에 연결합니다. 데이터와 사용자 흐름을 함께 다룹니다.</span><span class="lang-en">Use AI-assisted development to connect recurring work and model operations in practical web tools.</span></p>
-<ul>
-<li>Git · API integration</li>
-<li>MLOps workflows · Web platforms</li>
-<li>Local LLM · RAG</li>
-</ul>
-</div>
- </div>
-</div></section>
- <section id="about" class="section wrap"><div class="section-heading reveal">
-<p class="eyebrow">02 / ABOUT &amp; EXPERIENCE</p>
-<h2>
-<span class="lang-ko">과학자의 호기심.<br><em>엔지니어의 실행력.</em></span><span class="lang-en">A scientist’s curiosity.<br><em>An engineer’s discipline.</em></span>
-</h2>
-</div>
-<div class="about-grid">
-<div class="about-intro reveal">
-<p class="about-lead"><span class="lang-ko">안녕하세요, 이나은입니다.</span><span class="lang-en">Hello, I’m Naeun.</span></p>
-<p><span class="lang-ko">공정모델링 엔지니어이자 데이터 사이언티스트로, 화공·바이오 도메인 지식을 바탕으로 예측 모델과 데이터 파이프라인을 구축합니다.</span><span class="lang-en">I’m a Process Modeling Engineer and Data Scientist with a background in chemical and biological engineering.</span></p>
-<p><span class="lang-ko">멀티모달 딥러닝과 수치 최적화 경험에 AI 보조 개발을 더해, 모델을 재학습하고 분석할 수 있는 도구로 연결합니다. 문제를 이해하는 것부터 실제로 사용하는 것까지, 그 사이를 잇는 일에 관심이 있습니다.</span><span class="lang-en">My work spans multimodal deep learning, numerical optimization and AI-assisted development. I’m interested in the space between understanding a problem and building something useful around it.</span></p>
-<a class="text-link" href="https://www.linkedin.com/in/naeun-lee-782aab1a2/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><div class="about-note">
-<span class="eyebrow">CURRENTLY</span><p>CJ CheilJedang BIO<br>Suwon, South Korea</p>
-</div>
-</div>
- <div class="career">
-<article class="career-role reveal"><div class="career-meta">
-<span>JAN 2024 — PRESENT</span><span>SUWON, KR</span>
-</div>
-<h3>Process Modeling Engineer</h3>
-<p class="career-company">CJ CheilJedang BIO</p>
-<ul>
-<li>
-<span class="lang-ko">세 지표의 두 단계 농도 예측 모델과 재학습·모델 이력·SHAP 분석 웹 플랫폼 구축. 총 31배치 중 8배치 검증, 추가 데이터 확보 및 배포 준비 중.</span><span class="lang-en">Built two-stage concentration models for three indicators and a web platform for retraining, model history and SHAP analysis. Validated on 8 of 31 batches; collecting more data and preparing deployment.</span>
-</li>
-<li>
-<span class="lang-ko">노드 UI, 로컬 LLM·RAG, 사용자 로그와 차등 권한을 갖춘 물질수지 흐름도 웹 프로토타입 구축.</span><span class="lang-en">Built a material-balance flowchart web prototype with a node UI, local LLM and RAG, user logs and differentiated permissions.</span>
-</li>
-<li>
-<span class="lang-ko">현미경 이미지와 정형 피처를 결합한 멀티모달 품질 예측 모델, 글로벌 공장 데이터 파이프라인, 실시간 분석 및 제약 기반 최적화 도구 개발.</span><span class="lang-en">Developed multimodal quality-prediction models, global plant data pipelines, real-time analysis and constraint-based optimization tools.</span>
-</li>
-<li>
-<span class="lang-ko">객체지향 Python으로 수치 시뮬레이션과 모델링 워크플로우 자동화.</span><span class="lang-en">Automated numerical simulations and modeling workflows with object-oriented Python.</span>
-</li>
-</ul></article>
- <article class="career-role reveal"><div class="career-meta">
-<span>MAY — AUG 2023</span><span>SKOKIE, IL, US</span>
-</div>
-<h3>Metabolic Modeling Intern</h3>
-<p class="career-company">LanzaTech</p>
-<ul>
-<li>
-<span class="lang-ko">선형계획법과 수치 최적화를 활용한 대사 네트워크 모델 개발 및 최적화.</span><span class="lang-en">Developed and optimized metabolic network models using linear programming and numerical optimization.</span>
-</li>
-<li>
-<span class="lang-ko">FBA와 데이터 기반 앙상블 통계 학습을 적용해 모델 큐레이션, 수율 예측 및 제품 타당성 연구 수행.</span><span class="lang-en">Applied FBA and data-driven ensemble statistical learning to model curation, yield prediction and product feasibility studies.</span>
-</li>
-</ul></article>
-</div>
-</div>
- <div class="education-block reveal">
-<p class="eyebrow">EDUCATION</p>
-<div class="education-grid">
-<article><p class="education-date">2021 — 2023</p>
-<h3>University of Nebraska–Lincoln</h3>
-<p>M.S. · Biological Systems Engineering</p>
-<p class="thesis"><span class="lang-ko">학위 논문</span><span class="lang-en">Thesis</span>: Metabolic Network Modeling to Unravel the Impact of Copper Deficiency and High-fat Diet on Liver Metabolism.</p></article><article><p class="education-date">2015 — 2019</p>
-<h3>Ajou University</h3>
-<p>B.S. · Applied Chemical and Biological Engineering</p>
-<p class="thesis">Suwon, South Korea</p></article>
-</div>
-</div>
- </section>
- <section id="research" class="research-section"><div class="wrap section">
-<div class="section-heading reveal">
-<p class="eyebrow">03 / RESEARCH</p>
-<div class="heading-row">
-<h2>
-<span class="lang-ko">탐구는,<br><em>계속됩니다.</em></span><span class="lang-en">Always<br><em>asking why.</em></span>
-</h2>
-<p><span class="lang-ko">생물학적 시스템의 이해부터 이미지 분석까지.<br>함께 연구하고 발표한 논문입니다.</span><span class="lang-en">From biological systems to image analysis.<br>Selected coauthored publications.</span></p>
-</div>
-</div>
- <a class="publication reveal" href="https://doi.org/10.1002/biot.70272" target="_blank" rel="noopener noreferrer"><span class="publication-year">2026</span><div>
-<span class="eyebrow">BIOTECHNOLOGY JOURNAL · 21(7), e70272</span><h3>Robust Cell Segmentation for Size Distribution Estimation via Synthetic-Data Training</h3>
-<p>Kim, H. B., Lee, C., <strong>Lee, N.</strong>, Han, H., Park, C., &amp; Hong, M. S.</p>
-</div>
-<span class="publication-arrow" aria-hidden="true">↗</span></a>
- <a class="publication reveal" href="https://doi.org/10.3389/fcell.2020.603421" target="_blank" rel="noopener noreferrer"><span class="publication-year">2020</span><div>
-<span class="eyebrow">FRONTIERS IN CELL AND DEVELOPMENTAL BIOLOGY · 8</span><h3>SESTRINs: Emerging Dynamic Stress-Sensors in Metabolic and Environmental Health</h3>
-<p>Ro, S.-H., Fay, J., Cyuzuzo, C. I., Jang, Y., <strong>Lee, N.</strong>, Song, H.-S., &amp; Harris, E. N.</p>
-</div>
-<span class="publication-arrow" aria-hidden="true">↗</span></a>
- </div></section>
-</main>
-<footer id="contact" class="contact"><div class="wrap">
-<p class="eyebrow">04 / LET’S CONNECT</p>
-<div class="contact-heading">
-<h2>
-<span class="lang-ko">다음 가능성을,<br><em>함께 이야기해요.</em></span><span class="lang-en">Let’s build<br><em>what’s next.</em></span>
-</h2>
-<a class="contact-arrow" href="mailto:lne383622@gmail.com" aria-label="Email Naeun Lee">↗</a>
-</div>
-<a class="contact-email" href="mailto:lne383622@gmail.com">lne383622@gmail.com</a><div class="footer-bottom">
-<a class="footer-name" href="#home">NAEUN LEE<span>PROCESS / DATA / INTELLIGENCE</span></a><div>
-<a href="https://www.linkedin.com/in/naeun-lee-782aab1a2/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/naeun-2/naeun_lee_portfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#home"><span class="lang-ko">맨 위로</span><span class="lang-en">Back to top</span> ↑</a>
-</div>
-<span>© <span id="year">2026</span> NAEUN LEE</span>
-</div>
-</div></footer>
+                    <div class="film-visual" aria-hidden="true">
+                        <span class="film-index">01</span>
+                        <svg class="process-art" viewBox="0 0 440 440" fill="none">
+                            <circle class="art-guide" cx="220" cy="220" r="183"/>
+                            <path class="art-guide" d="M22 220H418M220 22V418"/>
+                            <g class="art-orbit"><circle class="art-guide" cx="220" cy="220" r="160" stroke-dasharray="2 12"/><circle class="art-signal" cx="220" cy="60" r="3"/></g>
+                            <g class="art-orbit reverse"><path class="art-guide" d="M220 83a137 137 0 0 1 137 137M220 357A137 137 0 0 1 83 220"/><circle cx="83" cy="220" r="2" fill="#c4cee1"/></g>
+                            <g class="art-scene art-domain">
+                                <ellipse class="art-fine" cx="220" cy="220" rx="145" ry="68" transform="rotate(-35 220 220)" opacity=".6"/>
+                                <ellipse class="art-guide" cx="220" cy="220" rx="145" ry="68" transform="rotate(35 220 220)"/>
+                                <path class="art-wire" d="M96 157C160 110 314 154 344 283C278 330 125 282 96 157Z"/>
+                                <circle class="art-node" cx="220" cy="220" r="62"/>
+                                <text class="art-title" x="182" y="237">NL</text>
+                                <circle class="art-signal" cx="96" cy="157" r="4"/>
+                                <circle class="art-signal delayed" cx="344" cy="283" r="4"/>
+                                <text class="art-label" x="66" y="136">PROCESS</text>
+                                <text class="art-label" x="321" y="309">DATA</text>
+                                <text class="art-small" x="171" y="326">DOMAIN → MODEL</text>
+                            </g>
+                            <g class="art-scene art-prediction">
+                                <path class="art-guide" d="M100 123V316H347M100 256H347M100 196H347"/>
+                                <path class="art-fine art-reveal" d="M101 286C148 278 149 231 191 225S238 172 277 173S308 136 342 124"/>
+                                <path class="art-fine art-reveal" d="M101 296C144 285 167 263 199 260S248 215 276 212S314 184 342 180" opacity=".4"/>
+                                <g class="art-cursor"><path d="M112 123V316" stroke="#d3dcec" stroke-dasharray="3 6" opacity=".55"/><circle class="art-signal" cx="112" cy="284" r="4"/></g>
+                                <text class="art-label" x="101" y="104">CONCENTRATION(t)</text>
+                                <text class="art-small" x="238" y="338">TIME →</text>
+                                <text class="art-small" x="139" y="370">CONCEPTUAL CURVES</text>
+                            </g>
+                            <g class="art-scene art-application">
+                                <path class="art-wire" d="M92 220H167M273 145H323V295H273M220 181V220M220 220V259"/>
+                                <path class="art-fine art-reveal" d="M167 220H220V145H273M220 220V295H273"/>
+                                <rect class="art-node" x="63" y="197" width="58" height="46" rx="8"/>
+                                <rect class="art-node" x="189" y="122" width="62" height="46" rx="8"/>
+                                <rect class="art-node" x="189" y="272" width="62" height="46" rx="8"/>
+                                <circle class="art-node" cx="323" cy="220" r="26"/>
+                                <circle class="art-signal" cx="323" cy="220" r="5"/>
+                                <text class="art-label" x="80" y="225">IN</text>
+                                <text class="art-label" x="208" y="150">ML</text>
+                                <text class="art-label" x="205" y="300">UI</text>
+                                <text class="art-small" x="156" y="365">CONNECTED WORKFLOWS</text>
+                            </g>
+                        </svg>
+                    </div>
+</div><nav class="scene-nav" aria-label="Introduction scenes"><button class="scene-step" aria-controls="scene-0" aria-pressed="true" onclick="selectScene(0)">01 / BACKGROUND</button><button class="scene-step" aria-controls="scene-1" aria-pressed="false" onclick="selectScene(1)">02 / PREDICTION</button><button class="scene-step" aria-controls="scene-2" aria-pressed="false" onclick="selectScene(2)">03 / APPLICATION</button></nav></section><div class="intro-actions"><button class="nav-next-btn" onclick="showPortfolioMode()"><span class="lang-ko">프로젝트와 경력 보기 →</span><span class="lang-en">Explore projects & experience →</span></button><a class="back-home-btn" href="mailto:lne383622@gmail.com"><span class="lang-ko">이메일 연락</span><span class="lang-en">Get in touch</span></a></div><p class="intro-note"><span class="lang-ko">공정 지식으로 문제를 정의하고, 모델링과 AI 보조 개발로 해결책을 구현합니다.</span><span class="lang-en">I define problems through process knowledge and build solutions through modeling and AI-assisted development.</span></p></main>
+
+        <div id="portfolio-view">
+            <div class="tabs">
+                <button id="tab-intro" class="tab-btn active" onclick="switchTab('intro')">About Naeun</button>
+                <button id="tab-model" class="tab-btn" onclick="switchTab('model')">Data-Driven Modeling</button>
+                <button id="tab-pipeline" class="tab-btn" onclick="switchTab('pipeline')">End-to-End Data Pipeline</button>
+                <button id="tab-personal" class="tab-btn" onclick="switchTab('personal')">Personal Project</button>
+                <button id="tab-pub" class="tab-btn" onclick="switchTab('pub')">Research</button>
+            </div>
+
+            <div id="intro" class="tab-content active">
+                <h2>Introduction</h2>
+                <div class="info-grid">
+                    <div class="info-label"><span class="lang-ko">이름</span><span class="lang-en">Name</span></div>
+                    <div><span class="lang-ko">이나은</span><span class="lang-en">Naeun Lee</span></div>
+                    
+                    <div class="info-label">E-mail</div>
+                    <div>lne383622@gmail.com</div>
+                    
+                    <div class="info-label">LinkedIn</div>
+                    <div><a href="https://www.linkedin.com/in/naeun-lee-782aab1a2/" target="_blank" rel="noopener noreferrer">linkedin.com/in/naeun-lee</a></div>
+                    
+                    <div class="info-label"><span class="lang-ko">현재 직장</span><span class="lang-en">Current Company</span></div>
+                    <div>CJ CheilJedang BIO (Suwon, South Korea)</div>
+                    
+                    <div class="info-label"><span class="lang-ko">직무</span><span class="lang-en">Role</span></div>
+                    <div>Process Modeling Engineer (Data Scientist / ML Engineer)</div>
+                    
+                    <div class="info-label"><span class="lang-ko">총 경력</span><span class="lang-en">Total Experience</span></div>
+                    <div id="calculated-experience" style="font-weight: bold; color: #0066cc;">-</div>
+                </div>
+
+                <h3>Summary</h3><p class="intro-note"><span class="lang-ko">공정모델링 엔지니어이자 데이터 사이언티스트로, 화공·바이오 도메인 지식을 바탕으로 예측 모델과 데이터 파이프라인을 구축합니다. 멀티모달 딥러닝, 수치 최적화 경험에 AI 보조 개발을 결합하여 모델을 재학습·분석 가능한 웹 도구로 연결합니다.</span><span class="lang-en">Process Modeling Engineer and Data Scientist building predictive models and data pipelines with a background in chemical and biological engineering. Combines multimodal deep learning and numerical optimization with AI-assisted development to turn models into web tools for retraining and analysis.</span></p><h3>Skills</h3>
+                <div class="skill-category">
+                    <div class="skill-category-title">Languages & Libraries</div>
+                    <span class="skill-badge">Git</span><span class="skill-badge">Python</span><span class="skill-badge">Pandas</span><span class="skill-badge">Numpy</span><span class="skill-badge">Scikit-learn</span>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Deep Learning & Computer Vision</div>
+                    <span class="skill-badge">PyTorch</span><span class="skill-badge">CNN</span><span class="skill-badge">Multimodal Architecture</span><span class="skill-badge">Computer Vision</span>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Optimization & Mathematics</div>
+                    <span class="skill-badge">Linear Programming</span><span class="skill-badge">CPLEX</span><span class="skill-badge">Numerical Optimization</span><span class="skill-badge">Flux Balance Analysis (FBA)</span>
+                </div>
+
+                <div class="skill-category"><div class="skill-category-title">ML Platforms & AI-assisted Development</div><span class="skill-badge">MLOps</span><span class="skill-badge">SHAP</span><span class="skill-badge">Local LLM</span><span class="skill-badge">RAG</span></div>
+                <hr class="section-divider">
+
+                <h3 style="margin-top:0;">Experiences</h3>
+
+                <div class="exp-card current">
+                    <div class="exp-header">
+                        <div>Process Modeling Engineer</div>
+                        <div class="exp-period">Jan 2024 - Present</div>
+                    </div>
+                    <div class="exp-company">CJ CheilJedang <span style="font-weight:normal; color:#666; font-size:0.9rem;">(Suwon, South Korea)</span></div>
+                    
+                    <div class="lang-ko"><div class="exp-bullet">AI 보조 개발로 세 지표의 시간별 농도를 예측하는 두 단계 ML 모델과 재학습·모델 이력·SHAP 분석 웹 플랫폼 구축. 31배치 중 8배치 검증에서 최종 예측 R² > 0.9, 평균 오차율 12%; 추가 데이터 확보 및 배포 준비 중.</div><div class="exp-bullet">물질수지 흐름도 자동 생성 웹 프로토타입 구축. 노드 기반 UI, 코드 기반 로컬 LLM·RAG, 사용자 로그 및 차등 권한 구현; 사용자 피드백 수집 준비 중.</div>
+                        <div class="exp-bullet">컴퓨터 비전(이미지 데이터)과 고차원 정형 데이터(Tabular)의 특징을 결합하여 연속형 타겟 변수를 예측하는 엔드투엔드 멀티모달 딥러닝 모델(R-squared > 0.9)을 개발하여 품질 관리를 획기적으로 자동화함.</div>
+                        <div class="exp-bullet">전 세계 글로벌 공장에 걸친 과거 공정 데이터를 수집 및 통합하는 자동화 데이터 파이프라인을 구축하여 전사적 디지털 전환(Digital Transformation)을 주도함.</div>
+                        <div class="exp-bullet">실시간 스트리밍 멀티변량 데이터를 처리하는 실시간 이상감지 프레임워크 및 제약 기반 최적화 도구를 개발하여 시스템 다운타임을 줄이고 운영 수율을 극대화함.</div>
+                        <div class="exp-bullet">복잡한 수치 시뮬레이션과 워크플로우를 자동화하는 객체지향 Python 플랫폼을 설계하여 수동 데이터 입력 오류를 완벽하게 제거하고 부서 간 팀 생산성을 가속화함.</div>
+                    </div>
+                    <div class="lang-en"><div class="exp-bullet">Used AI-assisted development to build two-stage concentration models for three indicators and a web platform for retraining, model history and SHAP analysis. Final pipeline validation on 8 of 31 batches: R² > 0.9, mean error rate 12%; collecting more data and preparing deployment.</div><div class="exp-bullet">Built a material-balance flowchart web prototype with a node-based UI, codebase-grounded local LLM and RAG, user logs and differentiated permissions; preparing for user feedback.</div>
+                        <div class="exp-bullet">Developed an end-to-end multi-modal deep learning model (R-squared > 0.9) combining computer vision (image data) and high-dimensional tabular features to predict continuous target variables, significantly automating quality control.</div>
+                        <div class="exp-bullet">Engineered an automated data pipeline to aggregate historical process data across global plants, driving company-wide digital transformation.</div>
+                        <div class="exp-bullet">Engineered a real-time anomaly detection framework and constraint-based optimization tools for live streaming multivariate data, reducing system downtime and maximizing operational yield.</div>
+                        <div class="exp-bullet">Architected an object-oriented Python platform to automate complex numerical simulations and workflows, eliminating manual data entry errors and accelerating cross-functional team productivity.</div>
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>Metabolic Modeling Intern</div>
+                        <div class="exp-period">May 2023 — Aug 2023</div>
+                    </div>
+                    <div class="exp-company">LanzaTech <span style="font-weight:normal; color:#666; font-size:0.9rem;">(Skokie, IL, USA)</span></div>
+                    
+                    <div class="lang-ko">
+                        <div class="exp-bullet">선형계획법(Linear Programming) 및 수치 최적화 기법을 활용하여 복잡한 네트워크 및 그래프 기반 모델을 개발 및 최적화함으로써 고객 파트너십을 위한 고효율 경로를 발굴함.</div>
+                        <div class="exp-bullet">플럭스 밸런스 분석(Flux Balance Analysis, FBA) 및 앙상블 통계 학습을 적용하여 대사 파이프라인을 큐레이션하고 제품 타당성 조사를 수행함.</div>
+                        <div class="exp-bullet">데이터 기반 앙상블 학습을 활용한 자동화 예측 파이프라인을 설계하여 모델 큐레이션 효율성을 비약적으로 높였으며, 기본 베이스라인 방식 대비 예측 정확도를 크게 개선함.</div>
+                    </div>
+                    <div class="lang-en">
+                        <div class="exp-bullet">Developed and optimized complex network and graph-based models utilizing linear programming and numerical optimization techniques to identify high-efficiency pathways for client partnerships.</div>
+                        <div class="exp-bullet">Applied Flux Balance Analysis (FBA) and ensemble statistical learning to curate metabolic pipelines and perform product feasibility studies.</div>
+                        <div class="exp-bullet">Designed an automated predictive pipeline utilizing data-driven ensemble learning, drastically accelerating model curation efficiency and improving prediction accuracy over baseline methods.</div>
+                    </div>
+                </div>
+
+                <h3>Education</h3>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>University of Nebraska-Lincoln</div>
+                        <div class="exp-period">2021-05 - 2023-05</div>
+                    </div>
+                    <div class="exp-company">Master of Science: Biological Systems Engineering <span style="font-weight:normal; color:#666; font-size:0.9rem;">(Lincoln, NE, USA)</span></div>
+                    <p style="margin-top: 10px; margin-left: 5px; color:#444; line-height: 1.5;">
+                        <strong>Thesis :</strong> Metabolic Network Modeling to Unravel the Impact of Copper Deficiency and High-fat Diet on Liver Metabolism, May 2023
+                    </p>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>Ajou University</div>
+                        <div class="exp-period">2015-02 - 2019-08</div>
+                    </div>
+                    <div class="exp-company">Bachelor: Applied Chemical and Biological Engineering <span style="font-weight:normal; color:#666; font-size:0.9rem;">(Suwon, South Korea)</span></div>
+                </div>
+
+                <div class="nav-btn-container">
+                    <button class="back-home-btn" onclick="goHome()">🏠 Main</button>
+                    <button class="nav-next-btn" onclick="switchTab('model')">Next →</button>
+                </div>
+            </div>
+
+            <div id="model" class="tab-content">
+                <h2>Data-Driven Modeling</h2>
+<article class="proj-card"><div class="proj-header"><div class="proj-title">Two-Stage Hybrid ML & MLOps Platform</div><span class="proj-period">AI-assisted development</span></div><p class="proj-summary"><span class="lang-ko">공정 조건을 입력받아 세 가지 지표의 시간별 농도를 예측하는 모델과 웹 플랫폼</span><span class="lang-en">A web platform and models predicting concentration over time for three indicators from process conditions</span></p><div class="proj-section"><span class="proj-label">Architecture</span><p class="proj-text"><span class="lang-ko">공정 조건 → Model 1 → Model 2의 입력 예측 → 시간별 농도 데이터로 구축한 회귀 모델(Model 2) → 시간 t의 농도 예측. 세 지표 각각에 대해 두 단계 모델을 구성했습니다.</span><span class="lang-en">Process conditions → Model 1 → predicted inputs for Model 2 → regression model trained on concentration-over-time data → concentration at time t. Built a separate two-stage model for each of three indicators.</span></p></div><div class="proj-section"><span class="proj-label">Implementation</span><p class="proj-text"><span class="lang-ko">AI 보조 개발로 데이터 관리, 모델 추가학습, 모델 이력 관리, 예측, SHAP 분석을 연결한 엔드투엔드 웹 플랫폼을 구축했습니다.</span><span class="lang-en">Used AI-assisted development to build an end-to-end web platform connecting data management, model retraining, model history, prediction and SHAP analysis.</span></p></div><div class="proj-section"><span class="proj-label">Results & Status</span><p class="proj-text"><span class="lang-ko">총 31배치를 학습 23배치·검증 8배치로 분리했습니다. 두 모델을 연결한 최종 시간 t의 예측 농도와 실제 농도를 비교한 검증 결과 R² > 0.9, 평균 오차율 12%. 추가학습을 위한 데이터를 확보 중이며 배포 준비 중입니다.</span><span class="lang-en">Split 31 batches into 23 training and 8 validation batches. Validation compares the combined pipeline’s final predicted concentration with the actual concentration at time t: R² > 0.9 and mean error rate 12%. Collecting additional data for further training; deployment is in progress.</span></p></div><div class="tech-tags"><span class="tech-tag">Hybrid ML</span><span class="tech-tag">Regression</span><span class="tech-tag">MLOps</span><span class="tech-tag">SHAP</span><span class="tech-tag">Git</span></div></article>
+
+
+                <div class="proj-card">
+                    <div class="proj-header">
+                        <div class="proj-title-wrap"><span class="proj-icon">🔬</span><span class="proj-title">Multi-Modal Image Analysis Modeling</span></div>
+                        <div class="proj-period">Jan 2025 - Present</div>
+                    </div>
+                    <p class="proj-summary lang-ko">현미경 이미지 분석을 기반으로 제품 함량을 예측하는 딥러닝 모델 개발</p>
+                    <p class="proj-summary lang-en">Deep learning model that predicts product content from microscope image analysis</p>
+
+                    <div class="proj-section">
+                        <span class="proj-label">Problem</span>
+                        <p class="proj-text lang-ko">현재 공정에서는 제품 함량을 실시간으로 파악할 방법이 없어 분석에 2~3일의 리드타임이 소요됨. 공정 개발 및 최적 제어를 위해 공정 중 함량을 신속히 파악할 필요가 있음.</p>
+                        <p class="proj-text lang-en">The existing process has no way to measure product content in real time — lab analysis requires a 2–3 day lead time — despite a clear need for in-process content visibility to support process development and optimal control.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Goal</span>
+                        <p class="proj-text lang-ko">실제 공정에 적용 가능한 오차 수준의 예측 모델 개발</p>
+                        <p class="proj-text lang-en">Build a predictive model with error levels acceptable for real production use</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Role & Approach</span>
+                        <p class="proj-text lang-ko">이미지 데이터 수집부터 모델 구축·배포까지 전 과정을 단독으로 담당. 미생물 함량에 따른 형태학적 변화를 기반으로 면적, 종횡비(aspect ratio), 구형도 등 정량적 특징을 추출하고, 이미지 전처리를 통해 제한된 데이터셋에서의 과적합 위험을 최소화함. 최종적으로 추출한 특징 데이터와 이미지 데이터를 결합한 멀티모달 구조를 설계함.</p>
+                        <p class="proj-text lang-en">Owned the project end-to-end, from image data collection through model development and deployment. Quantified morphological changes correlated with microbial content by extracting features such as area, aspect ratio, and circularity, and applied image preprocessing to reduce overfitting risk on a limited dataset. Designed a multi-modal architecture that fuses these engineered features with raw image data.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Result</span>
+                        <p class="proj-text lang-ko">단일 모델 대비 성능 약 20% 향상, R-squared 0.95 수준의 모델을 구축·배포함. 분석 리드타임을 분 단위로 단축시켜 공정 전환 시점의 정밀도를 높이고 제조원가 절감에 기여함.</p>
+                        <p class="proj-text lang-en">Achieved roughly a 20% performance improvement over a single-modality baseline, with R-squared ≈ 0.95, and deployed the model to production — reducing analysis lead time from days to minutes, improving the precision of process-transition timing, and contributing to lower manufacturing costs.</p>
+                    </div>
+                    <div class="stat-badges">
+                        <span class="stat-badge">R² ≈ 0.95</span>
+                        <span class="stat-badge">+20% vs. single-modal model</span>
+                        <span class="stat-badge">Lead time: days → minutes</span>
+                    </div>
+                </div>
+
+                <div class="proj-card">
+                    <div class="proj-header">
+                        <div class="proj-title-wrap"><span class="proj-icon">⚙️</span><span class="proj-title">Flexible Manufacturing Process Optimization</span></div>
+                        <div class="proj-period">Oct 2024 - Aug 2025</div>
+                    </div>
+                    <p class="proj-summary lang-ko">생산량, 수율, 수요 및 재고를 고려해 단일 라인의 매출이익을 극대화하는 가변형 제조공정 최적화 모델 개발에 참여</p>
+                    <p class="proj-summary lang-en">Contributed to a flexible manufacturing process optimization model that maximizes a single production line's operating margin under production volume, yield, demand, and inventory constraints</p>
+
+                    <div class="proj-section">
+                        <span class="proj-label">Problem</span>
+                        <p class="proj-text lang-ko">하나의 공장에서 여러 제품을 생산성·수요·재고를 복합적으로 고려해 최적 일정으로 생산할 수 있는 방법이 부재함.</p>
+                        <p class="proj-text lang-en">No existing method allowed a single plant producing multiple products to generate an optimal production schedule that jointly accounts for productivity, demand, and inventory.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Goal</span>
+                        <p class="proj-text lang-ko">공정 수율 및 제조원가 예측 모델과 수요·재고 모델을 통합한 공정 최적화 모델 구축</p>
+                        <p class="proj-text lang-en">Build an optimization model that integrates process-yield and manufacturing-cost prediction with demand and inventory models</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Role & Approach</span>
+                        <p class="proj-text lang-ko">공정 로직 간 연결성을 검토하고 수요·재고 수식을 정립하여 최적해를 도출함. 기존에 개발되어 온 단일공정 모델들을 통합하고, Bonmin 오픈소스 솔버 기반으로 최적화 알고리즘을 구축함.</p>
+                        <p class="proj-text lang-en">Reviewed dependencies across process logic and formulated the demand/inventory equations used to derive the optimal solution. Integrated previously developed single-process models and built the optimization algorithm on the open-source Bonmin solver.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Result</span>
+                        <p class="proj-text lang-ko">과거 경영계획 대비 시뮬레이션 결과 약 30%의 매출이익 개선 효과를 확인함. 현재 모델 고도화 및 향후 경영계획 수립에 활용하기 위해 진행 중.</p>
+                        <p class="proj-text lang-en">Simulation against historical business plans showed an estimated ~30% improvement in operating margin. The model is being refined further for use in future business planning.</p>
+                    </div>
+                    <div class="stat-badges">
+                        <span class="stat-badge">+30% margin vs. historical plan</span>
+                        <span class="stat-badge">Bonmin-based solver</span>
+                    </div>
+                </div>
+
+                <div class="proj-card">
+                    <div class="proj-header">
+                        <div class="proj-title-wrap"><span class="proj-icon">📈</span><span class="proj-title">Real-Time Process Indicator Prediction</span></div>
+                        <div class="proj-period">Feb 2025 - Jul 2025</div>
+                    </div>
+                    <p class="proj-summary lang-ko">화학 반응에 의해 변화하는 농도를 실시간으로 예측할 수 있는 ML 모델 구축</p>
+                    <p class="proj-summary lang-en">ML model that predicts, in real time, reaction-driven concentration changes during processing</p>
+
+                    <div class="proj-section">
+                        <span class="proj-label">Problem</span>
+                        <p class="proj-text lang-ko">개발 중인 제품의 공정 중 변화하는 농도를 실시간으로 예측할 방법이 부재함. 타겟 농도에서 정확히 공정을 전환하려면 실시간 농도 예측이 필수적임.</p>
+                        <p class="proj-text lang-en">No method existed to predict, in real time, how concentration changes over the course of the process for a product under development — real-time prediction is essential for switching process stages precisely at the target concentration.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Role & Approach</span>
+                        <p class="proj-text lang-ko">온도, pH, conductivity 등 실시간 측정이 가능한 지표를 기반으로 주요 피처를 추출하고, feature engineering을 통해 모델 성능과 강건성(robustness)을 향상시킴.</p>
+                        <p class="proj-text lang-en">Extracted key features from real-time-measurable indicators such as temperature, pH, and conductivity, and applied feature engineering to improve model performance and robustness.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Result</span>
+                        <p class="proj-text lang-ko">R-squared 0.98 수준의 고성능 모델을 구축·배포함. 현재 제품 개발에 활용 중이며, 향후 현장 적용을 위한 시스템 구축을 계획 중.</p>
+                        <p class="proj-text lang-en">Built and deployed a high-performance model (R-squared ≈ 0.98), currently in use for product development, with plans to build out a system for on-site deployment.</p>
+                    </div>
+                    <div class="stat-badges">
+                        <span class="stat-badge">R² ≈ 0.98</span>
+                    </div>
+                </div>
+
+                <div class="nav-btn-container">
+                    <button class="back-home-btn" onclick="goHome()">🏠 Main</button>
+                    <button class="nav-next-btn" onclick="switchTab('pipeline')">Next →</button>
+                </div>
+            </div>
+
+            <div id="pipeline" class="tab-content">
+                <h2>End-to-End Data Analysis Pipeline</h2>
+<article class="proj-card"><div class="proj-header"><div class="proj-title">Material Balance Flowchart Web Tool</div><span class="proj-period">AI-assisted development</span></div><p class="proj-summary"><span class="lang-ko">물질수지 흐름도를 자동 생성하는 웹 프로토타입</span><span class="lang-en">A web prototype that automatically generates material-balance flowcharts</span></p><div class="proj-section"><span class="proj-label">Implementation</span><p class="proj-text"><span class="lang-ko">AI 보조 개발로 웹 도구를 구축하고, n8n 스타일의 노드 기반 UI로 물질수지 흐름을 다루는 사용자 경험을 개선했습니다.</span><span class="lang-en">Built the web tool with AI-assisted development and improved the flowchart workflow with an n8n-inspired node-based UI.</span></p></div><div class="proj-section"><span class="proj-label">LLM & Access</span><p class="proj-text"><span class="lang-ko">코드 내용을 참조하는 로컬 LLM·RAG를 적용하고, 사용자 로그 기록과 사용자별 차등 권한을 구현했습니다.</span><span class="lang-en">Integrated a local LLM with RAG over the codebase, user activity logs and differentiated access permissions.</span></p></div><div class="proj-section"><span class="proj-label">Status</span><p class="proj-text"><span class="lang-ko">현재 프로토타입 단계로 사용자 반응을 수집하기 위한 과정을 진행 중입니다.</span><span class="lang-en">Currently a prototype; preparing to collect user feedback.</span></p></div><div class="tech-tags"><span class="tech-tag">Material Balance</span><span class="tech-tag">Node-based UI</span><span class="tech-tag">Local LLM</span><span class="tech-tag">RAG</span><span class="tech-tag">Access Control</span><span class="tech-tag">Git</span></div></article>
+
+
+                <div class="flow-diagram">
+                    <div class="flow-step"><div class="flow-icon">🏭</div><div class="flow-label lang-ko">현장 서버 API</div><div class="flow-label lang-en">Plant Server APIs</div></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step"><div class="flow-icon">🔗</div><div class="flow-label lang-ko">통합 데이터 파이프라인</div><div class="flow-label lang-en">Unified Data Pipeline</div></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step"><div class="flow-icon">📊</div><div class="flow-label lang-ko">자동 보고서 / GUI</div><div class="flow-label lang-en">Auto Reports / GUI</div></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step"><div class="flow-icon">🤖</div><div class="flow-label lang-ko">AI/ML·LLM 분석 (예정)</div><div class="flow-label lang-en">AI/ML & LLM Analysis (planned)</div></div>
+                </div>
+
+                <div class="proj-card">
+                    <div class="proj-header">
+                        <div class="proj-title-wrap"><span class="proj-icon">🗄️</span><span class="proj-title">Real-Time Data Analysis Pipeline</span></div>
+                        <div class="proj-period">Jan 2026 - Present</div>
+                    </div>
+                    <p class="proj-summary lang-ko">과거 및 실시간 데이터를 조회·분석할 수 있는 엔드투엔드 파이프라인 구축</p>
+                    <p class="proj-summary lang-en">Built an end-to-end pipeline for querying and analyzing both historical and real-time data</p>
+
+                    <div class="proj-section">
+                        <span class="proj-label">Problem</span>
+                        <p class="proj-text lang-ko">해외 공장별로 데이터 관리 방식이 상이하여 연구원들이 효율적으로 데이터에 접근할 방법이 부재하였음.</p>
+                        <p class="proj-text lang-en">Data was managed inconsistently across overseas plants, and researchers had no efficient way to access it.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Goal</span>
+                        <p class="proj-text lang-ko">현장 서버 API를 연동해 실시간 데이터를 통합 조회할 수 있는 환경을 구축하고, 보고서 자동 생성 프로그램을 배포함.</p>
+                        <p class="proj-text lang-en">Create a unified environment for real-time data access by integrating on-site server APIs, and deploy an automated report-generation tool.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Role & Approach</span>
+                        <p class="proj-text lang-ko">API를 통한 데이터 추출 및 분석, 보고서 자동 생성 파이프라인을 구축함. 해당 기능을 사용할 수 있는 GUI를 구성하여 배포 준비를 완료함.</p>
+                        <p class="proj-text lang-en">Built the data extraction/analysis and automated report-generation pipeline via API integration, and designed a companion GUI so the tool would be ready for deployment.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Result</span>
+                        <p class="proj-text lang-ko">개발된 기능의 현장 확산 전개 및 웹 플랫폼 개발이 진행 중. 향후 AI/ML 및 LLM 기반 분석을 위한 데이터 자산화 기반으로 활용할 계획.</p>
+                        <p class="proj-text lang-en">Rollout across sites and development of a companion web platform are currently underway. The pipeline is intended to serve as the data foundation for future AI/ML and LLM-based analysis.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">REST API</span><span class="tech-tag">Automated Reporting</span><span class="tech-tag">GUI</span><span class="tech-tag">Data Integration</span>
+                    </div>
+                </div>
+
+                <div class="nav-btn-container">
+                    <button class="back-home-btn" onclick="goHome()">🏠 Main</button>
+                    <button class="nav-next-btn" onclick="switchTab('personal')">Next →</button>
+                </div>
+            </div>
+
+            <div id="personal" class="tab-content">
+                <h2>Personal Project</h2>
+
+                <div class="proj-card">
+                    <div class="proj-header">
+                        <div class="proj-title-wrap"><span class="proj-icon">💹</span><span class="proj-title">Stock Quant Screening Algorithm</span></div>
+                    </div>
+                    <p class="proj-summary lang-ko">재무제표 분석을 기반으로 저평가된 주식을 추출하는 알고리즘 구축</p>
+                    <p class="proj-summary lang-en">Built an algorithm that screens undervalued stocks based on financial-statement analysis</p>
+
+                    <div class="proj-section">
+                        <span class="proj-label">Approach</span>
+                        <p class="proj-text lang-ko">DART 및 Yahoo Finance API를 활용해 국내외 주식의 최근 4분기 재무 데이터(ROE, ROA, PBR 등)를 추출함. 저평가 주식 필터링 기준을 설정하고 다중 지표 순위 시스템을 구축하였으며, 지표별 순위를 평균화하여 최적 투자 대상을 선정함.</p>
+                        <p class="proj-text lang-en">Extracted trailing four-quarter financial data (ROE, ROA, PBR, etc.) for domestic and international stocks via the DART and Yahoo Finance APIs, defined undervaluation screening criteria, and built a multi-factor ranking system that averages per-metric rankings to select optimal investment targets.</p>
+                    </div>
+                    <div class="proj-section">
+                        <span class="proj-label">Result</span>
+                        <p class="proj-text lang-ko">약 15~20%의 수익 창출</p>
+                        <p class="proj-text lang-en">Achieved an approximate 15–20% return</p>
+                    </div>
+                    <div class="stat-badges">
+                        <span class="stat-badge">+15~20% return</span>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">DART API</span><span class="tech-tag">Yahoo Finance API</span><span class="tech-tag">Multi-Factor Ranking</span>
+                    </div>
+                </div>
+
+                <div class="proj-card">
+                    <div class="proj-header">
+                        <div class="proj-title-wrap"><span class="proj-icon">🪙</span><span class="proj-title">Crypto Cloud Auto-Trading Pipeline</span></div>
+                    </div>
+                    <p class="proj-summary lang-ko">규칙 기반 로직으로 24시간 자동 매매되는 암호화폐 투자 파이프라인 구축</p>
+                    <p class="proj-summary lang-en">Built a rule-based, 24/7 automated cryptocurrency trading pipeline</p>
+
+                    <div class="proj-section">
+                        <span class="proj-label">Approach</span>
+                        <p class="proj-text lang-ko">AWS 기반 24시간 가동 가능한 클라우드 인프라를 구축하고, Binance API를 활용한 선물 자동 매수·매도 시스템을 개발함. 개인 API Key 기반 보안 관리 체계와 자동화된 거래 로직을 구현함.</p>
+                        <p class="proj-text lang-en">Built cloud infrastructure on AWS for continuous 24/7 operation, developed an automated futures buy/sell system using the Binance API, and implemented secure personal API-key management alongside the automated trading logic.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span><span class="tech-tag">Binance API</span><span class="tech-tag">Automated Trading</span><span class="tech-tag">Cloud Infrastructure</span>
+                    </div>
+                </div>
+
+                <div class="nav-btn-container">
+                    <button class="back-home-btn" onclick="goHome()">🏠 Main</button>
+                    <button class="nav-next-btn" onclick="switchTab('pub')">Next →</button>
+                </div>
+            </div>
+
+            <div id="pub" class="tab-content">
+                <h2>Publications</h2>
+                <div class="exp-card" style="line-height: 1.8;">
+                    <div style="margin-bottom: 10px;">
+                        <span style="font-size: 1.1rem; font-weight: bold; color: #222;">
+                            Robust Cell Segmentation for Size Distribution Estimation via Synthetic-Data Training
+                        </span><br>
+                        <span style="color:#555; font-size:0.95rem;">
+                            Kim, H. B., Lee, C., <strong>Lee, N.</strong>, Han, H., Park, C., and Hong, M. S. (2026). 
+                            <i>Biotechnology Journal</i>, 21(7), e70272.
+                        </span><br>
+                        🔗 DOI Link: <a class="pub-link" href="https://doi.org/10.1002/biot.70272" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/biot.70272</a>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #ccc;">
+                    </div>
+
+                        <span style="font-size: 1.1rem; font-weight: bold; color: #222;">
+                            SESTRINs: Emerging Dynamic Stress-Sensors in Metabolic and Environmental Health
+                        </span><br>
+                        <span style="color:#555; font-size:0.95rem;">
+                            Ro, S.-H., Fay, J., Cyuzuzo, C. I., Jang, Y., <strong>Lee, N.</strong>, Song, H.-S., Harris, E. N. (2020). 
+                            <i>Frontiers in Cell and Developmental Biology</i>, 8.
+                        </span><br>
+                        🔗 DOI Link: <a class="pub-link" href="https://doi.org/10.3389/fcell.2020.603421" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fcell.2020.603421</a>
+                    </div>                   
+
+                </div>
+
+                <div class="nav-btn-container">
+                    <button class="back-home-btn" onclick="goHome()">
+                        <span class="lang-ko">🏠 메인화면</span>
+                        <span class="lang-en">🏠 Main</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // [입사일 2024년 1월 기준] 실시간 연도/개월 자동 계산 구동 장치
+        function calculateExperience() {
+            const startDate = new Date(2024, 0, 1); // 2024년 1월 (JS는 0이 1월)
+            const today = new Date();
+            
+            let years = today.getFullYear() - startDate.getFullYear();
+            let months = today.getMonth() - startDate.getMonth();
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            const koStr = `${years}년 ${months}개월 (2024.01 ~ 현재)`;
+            const enStr = `${years} years ${months} months (2024.01 ~ Present)`;
+            
+            document.getElementById('calculated-experience').innerHTML = `
+                <span class="lang-ko">${koStr}</span>
+                <span class="lang-en">${enStr}</span>
+            `;
+        }
+
+        // 국기 클릭 이벤트 다국어 가시성 전환 함수
+        let currentLang = 'ko';
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('.lang-ko').forEach(el => el.style.display = lang === 'ko' ? 'revert' : 'none');
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? 'revert' : 'none');
+            if (document.getElementById('motion-toggle').textContent) updateMotionButton();
+        }
+
+        // 초기 구동 세팅
+        calculateExperience();
+        setLanguage('ko');
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let motionPaused = reducedMotion.matches;
+        let sceneIndex = 0;
+        let sceneTimer;
+        function updateMotionButton() {
+            const button = document.getElementById('motion-toggle');
+            button.textContent = currentLang === 'ko' ? (motionPaused ? '재생' : '일시정지') : (motionPaused ? 'Play' : 'Pause');
+            button.setAttribute('aria-pressed', String(motionPaused));
+            document.querySelector('.intro-film').classList.toggle('is-paused', motionPaused || document.hidden);
+        }
+        function scheduleScene() {
+            clearTimeout(sceneTimer);
+            document.querySelector('.intro-film').classList.toggle('is-paused', motionPaused || document.hidden);
+            if (!motionPaused && !document.hidden && !document.getElementById('mode-selection').hidden) {
+                sceneTimer = setTimeout(() => {
+                    if (sceneIndex < 2) selectScene(sceneIndex + 1);
+                    else { motionPaused = true; updateMotionButton(); }
+                }, 10000);
+            }
+        }
+        function selectScene(index) {
+            sceneIndex = index;
+            document.querySelector('.intro-film').dataset.scene = String(index);
+            document.querySelector('.film-index').textContent = String(index + 1).padStart(2, '0');
+            document.querySelectorAll('.film-scene').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+                el.setAttribute('aria-hidden', String(i !== index));
+            });
+            document.querySelectorAll('.scene-step').forEach((el, i) => el.setAttribute('aria-pressed', String(i === index)));
+            scheduleScene();
+        }
+        function toggleMotion() {
+            motionPaused = !motionPaused;
+            if (!motionPaused && sceneIndex === 2) selectScene(0);
+            updateMotionButton();
+            scheduleScene();
+        }
+        function goHome() {
+            document.getElementById('portfolio-view').style.display = 'none';
+            document.getElementById('mode-selection').hidden = false;
+            scheduleScene();
+            window.scrollTo({top:0, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+        }
+        function showPortfolioMode() {
+            clearTimeout(sceneTimer);
+            document.getElementById('mode-selection').hidden = true;
+            document.getElementById('portfolio-view').style.display = 'block';
+            switchTab('intro');
+        }
+        document.addEventListener('visibilitychange', scheduleScene);
+        reducedMotion.addEventListener('change', () => {
+            motionPaused = reducedMotion.matches;
+            updateMotionButton();
+            scheduleScene();
+        });
+        updateMotionButton();
+        scheduleScene();
+
+        // 상단 탭 버튼 클릭 및 하단 Next 인터랙션 통합 스위치 함수
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            // 탭 변경 시 위쪽으로 부드럽게 스크롤 자동 보정
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+    </script>
 </body>
 </html>
