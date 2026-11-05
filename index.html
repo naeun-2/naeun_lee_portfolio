@@ -111,43 +111,90 @@
         }
 
 
-        #mode-selection { max-width: 1180px; margin: 90px auto 50px; }
-        .intro-topline { display:flex; justify-content:space-between; gap:16px; color:var(--ink-soft); font: .75rem var(--font-mono); letter-spacing:.08em; margin-bottom:18px; }
-        .intro-film { position:relative; overflow:hidden; border-radius:26px; background:#14213D; color:#fff; min-height:540px; padding:54px; }
-        .intro-film::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px); background-size:40px 40px; }
-        .intro-film > * { position:relative; }
-        .film-meta { flex-wrap:wrap; display:flex; justify-content:space-between; align-items:center; gap:12px; color:#91b6ff; font:.75rem var(--font-mono); letter-spacing:.08em; }
+        #mode-selection { max-width: 1240px; margin: 80px auto 50px; }
+        .intro-topline { display:flex; justify-content:space-between; gap:16px; color:var(--ink-soft); font:.7rem var(--font-mono); letter-spacing:.12em; margin-bottom:18px; }
+        .intro-film { position:relative; isolation:isolate; overflow:hidden; border-radius:22px; background:#14213D; color:#fff; padding:38px 44px 24px; }
+        .intro-film::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px); background-size:56px 56px; }
+        .film-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; color:#b9c7dc; font:.68rem var(--font-mono); letter-spacing:.08em; }
+        .film-label { display:flex; align-items:center; gap:10px; }
+        .film-label::before { content:""; width:5px; height:5px; border-radius:50%; background:#83dece; }
         .film-controls { display:flex; gap:8px; }
-        .film-control { border:1px solid #ffffff45; border-radius:8px; background:transparent; color:inherit; padding:9px 12px; cursor:pointer; font:inherit; }
-        .film-scene { display:none; min-height:350px; padding-top:38px; }
-        .film-scene.active { display:block; animation:scene-enter .7s ease both; }
-        .film-kicker { color:#72dfd0; font:.8rem var(--font-mono); letter-spacing:.08em; }
-        .film-title { font-family:var(--font-display); font-size:clamp(2rem,4.7vw,3.8rem); line-height:1.2; letter-spacing:-.035em; margin:18px 0; max-width:900px; }
-        .film-title em { font-style:normal; color:#72dfd0; }
-        .film-copy { color:#c4cee1; font-size:1.05rem; line-height:1.7; max-width:760px; }
-        .film-path { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:30px; }
-        .film-node { border:1px solid #ffffff30; background:#ffffff08; padding:14px 20px; border-radius:12px; font: .88rem var(--font-mono); }
-        .film-node.accent { color:#72dfd0; border-color:#72dfd070; }
-        .film-arrow { color:#72dfd0; animation:signal 2s ease infinite; }
-        .film-footnote { color:#a9b8d3; font-size:.8rem; line-height:1.6; margin-top:18px; }
-        .scene-nav { display:flex; gap:8px; margin-top:24px; }
-        .scene-step { flex:1; border:0; border-top:3px solid #ffffff30; background:transparent; color:#a9b8d3; padding:12px 0; text-align:left; cursor:pointer; font:.75rem var(--font-mono); }
-        .scene-step[aria-pressed="true"] { color:#72dfd0; border-color:#72dfd0; }
-        .intro-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:24px 0; }
+        .film-control { border:1px solid #ffffff35; border-radius:6px; background:transparent; color:inherit; padding:9px 12px; cursor:pointer; font:inherit; transition:background .2s; }
+        .film-control:hover { background:#ffffff0c; }
+        .film-stage { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:center; gap:10px; min-height:440px; }
+        .film-scenes { min-width:0; }
+        .film-scene { display:none; padding:38px 0 22px; }
+        .film-scene.active { display:block; }
+        .film-kicker { color:#83dece; font:.72rem var(--font-mono); letter-spacing:.12em; animation:scene-enter .6s ease both; }
+        .film-title { font-family:var(--font-display); font-size:clamp(2rem,3.8vw,3.25rem); line-height:1.22; letter-spacing:-.045em; margin:22px 0; font-weight:600; animation:scene-enter .8s cubic-bezier(.2,.7,.2,1) both; }
+        .film-title em { display:inline-block; font-style:normal; color:#83dece; animation:scene-enter .9s .1s cubic-bezier(.2,.7,.2,1) both; }
+        .film-copy { color:#c4cee1; font-size:.96rem; line-height:1.85; max-width:580px; word-break:keep-all; animation:scene-enter .8s .15s ease both; }
+        .film-path { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:28px; animation:scene-enter .8s .25s ease both; }
+        .film-node { color:#d3dcec; padding:6px 0; font:.68rem var(--font-mono); }
+        .film-node.accent { color:#83dece; }
+        .film-arrow { color:#83dece; font-size:.85rem; }
+        .film-footnote { color:#a9b8d3; font-size:.72rem; line-height:1.8; margin:12px 0 0; max-width:540px; animation:scene-enter .8s .3s ease both; }
+        .film-visual { position:relative; min-width:0; align-self:stretch; display:flex; align-items:center; }
+        .film-index { position:absolute; top:12px; right:0; font:5rem var(--font-display); letter-spacing:-.08em; color:#ffffff09; user-select:none; }
+        .process-art { width:100%; overflow:visible; }
+        .art-guide { fill:none; stroke:#ffffff14; stroke-width:1; }
+        .art-orbit { transform-origin:220px 220px; animation:orbit 65s linear infinite; }
+        .art-orbit.reverse { animation-direction:reverse; animation-duration:85s; }
+        .art-wire { fill:none; stroke:#83dece; stroke-width:1.2; stroke-dasharray:3 9; animation:flow-travel 12s linear infinite; }
+        .art-fine { fill:none; stroke:#83dece; stroke-width:1.4; }
+        .art-node { fill:#14213D; stroke:#83dece; stroke-width:1; }
+        .art-label { fill:#c4cee1; font:10px var(--font-mono); letter-spacing:1px; }
+        .art-small { fill:#9eadc7; font:8px var(--font-mono); letter-spacing:1px; }
+        .art-title { fill:#edf5ff; font:58px var(--font-display); letter-spacing:-4px; }
+        .art-signal { fill:#83dece; animation:signal 3.5s ease-in-out infinite; }
+        .art-signal.delayed { animation-delay:1.5s; }
+        .art-scene { display:none; }
+        .intro-film[data-scene="0"] .art-domain, .intro-film[data-scene="1"] .art-prediction, .intro-film[data-scene="2"] .art-application { display:inline; }
+        .art-reveal { stroke-dasharray:600; stroke-dashoffset:600; animation:line-draw 2.5s .15s ease forwards; }
+        .art-cursor { animation:cursor-travel 8s ease-in-out infinite alternate; }
+        .scene-nav { display:flex; gap:24px; border-top:1px solid #ffffff20; margin-top:12px; }
+        .scene-step { position:relative; flex:1; border:0; background:transparent; color:#a9b8d3; padding:18px 0 8px; text-align:left; cursor:pointer; font:.68rem var(--font-mono); letter-spacing:.04em; }
+        .scene-step::before { content:""; position:absolute; top:-1px; left:0; width:100%; height:1px; background:#83dece; transform:scaleX(0); transform-origin:left; transition:transform .55s ease; }
+        .scene-step[aria-pressed="true"] { color:#83dece; }
+        .scene-step[aria-pressed="true"]::before { transform:scaleX(1); }
+        .intro-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:24px 0 18px; }
         .intro-note { color:var(--ink-soft); line-height:1.7; margin:0; }
-        @keyframes scene-enter { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
-        @keyframes signal { 50% { opacity:.25; } }
-        @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+        .intro-film.is-paused *, .intro-film.is-paused *::before, .intro-film.is-paused *::after { animation-play-state:paused; }
+        .intro-film.is-paused :is(.film-kicker, .film-title, .film-title em, .film-copy, .film-path, .film-footnote) { animation:none; }
+        .intro-film.is-paused .art-reveal { animation:none; stroke-dashoffset:0; }
+        @keyframes scene-enter { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes signal { 50% { opacity:.3; } }
+        @keyframes orbit { to { transform:rotate(360deg); } }
+        @keyframes flow-travel { to { stroke-dashoffset:-240; } }
+        @keyframes line-draw { to { stroke-dashoffset:0; } }
+        @keyframes cursor-travel { from { transform:translateX(0); } to { transform:translateX(205px); } }
+        @media (max-width:1000px) {
+            .intro-film { padding:30px; }
+            .film-title { font-size:clamp(2rem,4vw,2.9rem); }
+            .film-stage { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+        }
         @media (max-width:700px) {
             .container { width:100%; padding:14px; }
-            .intro-film { padding:26px 20px; min-height:580px; border-radius:20px; }
-            .film-scene { min-height:380px; padding-top:30px; }
-            .film-node { padding:10px 12px; font-size:.74rem; }
-            .intro-topline { font-size:.65rem; flex-wrap:wrap; }
-            .film-meta { font-size:.65rem; }
-            .film-copy { font-size:.95rem; }
-            .scene-step { font-size:.65rem; }
+            .intro-film { padding:24px 22px 18px; border-radius:18px; }
+            .intro-topline { font-size:.58rem; flex-wrap:wrap; gap:8px; }
+            .film-meta { font-size:.6rem; }
+            .film-control { padding:8px 9px; }
+            .film-stage { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+            .film-scene { padding:32px 0 8px; }
+            .film-title { font-size:clamp(1.8rem,7.4vw,3rem); margin:18px 0; }
+            .film-copy { font-size:.9rem; line-height:1.8; }
+            .film-path { margin-top:18px; gap:8px; }
+            .film-node { font-size:.6rem; }
+            .film-footnote { font-size:.65rem; }
+            .film-visual { align-self:center; width:min(100%,270px); margin:-4px 0 -12px; }
+            .film-index { font-size:3.8rem; top:4px; }
+            .scene-nav { gap:12px; margin-top:8px; }
+            .scene-step { font-size:.58rem; line-height:1.6; }
             .info-grid { grid-template-columns:1fr; row-gap:8px; overflow-wrap:anywhere; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+            .art-reveal { stroke-dashoffset:0; }
         }
 
         /* 3. 포트폴리오 본문 화면 */
@@ -158,7 +205,7 @@
             border-radius: 24px;
             padding: 40px;
             box-sizing:border-box;
-            box-shadow: 0 20px 60px rgba(20,33,61,0.08);
+            box-shadow: none;
             margin: 90px auto 60px;
             max-width: 1180px;
         }
@@ -209,10 +256,10 @@
         
         .exp-card {
             border: 1px solid var(--line); border-radius: 16px; box-shadow: none; padding: 24px;
-            margin-bottom: 18px; background-color: var(--paper); border-left: 4px solid var(--line);
+            margin-bottom: 18px; background-color: var(--paper);
             transition: border-color 0.15s;
         }
-        .exp-card.current { background-color: var(--blue-soft); border: 1px solid #cfe0fd; border-left: 4px solid var(--blue); }
+        .exp-card.current { background-color: var(--paper); border: 1px solid var(--line); }
         .exp-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; margin-bottom: 4px; color: var(--ink); }
         .exp-company { font-size: 1rem; color: var(--blue); margin-bottom: 14px; font-weight: 600; }
         .exp-period { color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; font-family: var(--font-mono); }
@@ -230,9 +277,9 @@
         .nav-next-btn {
             background: var(--ink); color: white; border: none; padding: 13px 30px;
             border-radius: 10px; cursor: pointer; font-weight: 700; font-family: var(--font-display); font-size: 1rem;
-            box-shadow: 0 4px 14px rgba(20,33,61,0.25); transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: none; transition: background-color 0.15s;
         }
-        .nav-next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,33,61,0.3); }
+        .nav-next-btn:hover { background: #243858; }
         .nav-next-btn:active { transform: translateY(0); }
         .back-home-btn { 
             background: var(--card); border: 1px solid var(--line); padding: 13px 25px; color: var(--ink);
@@ -248,10 +295,10 @@
         /* 프로젝트 카드 (Data-Driven Modeling / Pipeline / Personal Project 탭) */
         .proj-card {
             border: 1px solid var(--line); border-radius: 16px; box-shadow: none; padding: 26px;
-            margin-bottom: 20px; background-color: var(--paper); border-left: 4px solid var(--blue);
-            transition: box-shadow 0.15s, transform 0.15s;
+            margin-bottom: 20px; background-color: var(--paper);
+            transition: border-color 0.15s;
         }
-        .proj-card:hover { box-shadow: 0 10px 26px rgba(20,33,61,0.08); transform: translateY(-2px); }
+        .proj-card:hover { border-color: #bcc8dc; }
         .proj-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
         .proj-title-wrap { display: flex; align-items: center; gap: 12px; }
         .proj-icon {
@@ -314,12 +361,56 @@
         
         <main id="mode-selection">
             <div class="intro-topline"><span>NAEUN LEE / PORTFOLIO</span><span>PROCESS × DATA × APPLICATION</span></div>
-            <section class="intro-film" aria-label="Naeun Lee introduction">
-                <div class="film-meta"><span>INTRO / 3 SCENES</span><div class="film-controls"><button class="film-control" id="motion-toggle" onclick="toggleMotion()" aria-pressed="false"></button><button class="film-control" onclick="selectScene(0)">↺ <span class="lang-ko">처음부터</span><span class="lang-en">Replay</span></button></div></div>
-<div class="film-scene active" id="scene-0" aria-hidden="false"><div class="film-kicker">01 / DOMAIN → DATA</div><h1 class="film-title"><span class="lang-ko">공정을 이해하고,<br><em>데이터로 답합니다.</em></span><span class="lang-en">Understanding processes.<br><em>Answering with data.</em></span></h1><p class="film-copy"><span class="lang-ko">이나은 · 공정모델링 엔지니어 / 데이터 사이언티스트<br>화공·바이오 도메인 지식과 머신러닝으로 제조 현장의 문제를 풉니다.</span><span class="lang-en">Naeun Lee · Process Modeling Engineer / Data Scientist<br>Connecting chemical and biological engineering with machine learning to solve manufacturing problems.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Chemical & Bio Engineering</span><span class="film-arrow">→</span><span class="film-node">Process Data</span><span class="film-arrow">→</span><span class="film-node accent">ML</span></div><p class="film-footnote">Ajou University → University of Nebraska–Lincoln → LanzaTech → CJ CheilJedang BIO</p></div>
+            <section class="intro-film" data-scene="0" aria-label="Naeun Lee introduction">
+                <div class="film-meta"><span class="film-label">NAEUN / IN MOTION</span><div class="film-controls"><button class="film-control" id="motion-toggle" onclick="toggleMotion()" aria-pressed="false"></button><button class="film-control" onclick="selectScene(0)">↺ <span class="lang-ko">처음부터</span><span class="lang-en">Replay</span></button></div></div>
+<div class="film-stage"><div class="film-scenes"><div class="film-scene active" id="scene-0" aria-hidden="false"><div class="film-kicker">01 / DOMAIN → DATA</div><h1 class="film-title"><span class="lang-ko">공정을 이해하고,<br><em>데이터로 답합니다.</em></span><span class="lang-en">Understanding processes.<br><em>Answering with data.</em></span></h1><p class="film-copy"><span class="lang-ko">이나은 · 공정모델링 엔지니어 / 데이터 사이언티스트<br>화공·바이오 도메인 지식과 머신러닝으로 제조 현장의 문제를 풉니다.</span><span class="lang-en">Naeun Lee · Process Modeling Engineer / Data Scientist<br>Connecting chemical and biological engineering with machine learning to solve manufacturing problems.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Chemical & Bio Engineering</span><span class="film-arrow">→</span><span class="film-node">Process Data</span><span class="film-arrow">→</span><span class="film-node accent">ML</span></div><p class="film-footnote">Ajou University → University of Nebraska–Lincoln → LanzaTech → CJ CheilJedang BIO</p></div>
 <div class="film-scene" id="scene-1" aria-hidden="true"><div class="film-kicker">02 / DATA → PREDICTION</div><h1 class="film-title"><span class="lang-ko">공정 조건에서<br><em>시간별 농도 예측까지.</em></span><span class="lang-en">From process conditions<br><em>to concentration over time.</em></span></h1><p class="film-copy"><span class="lang-ko">세 가지 지표별로 두 단계 모델을 연결하고, 데이터 관리부터 재학습·모델 이력·예측·SHAP 분석까지 웹에서 이어지도록 만들었습니다.</span><span class="lang-en">Built two-stage models for three indicators and connected data management, retraining, model history, prediction and SHAP analysis in a web platform.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Conditions → Model 1</span><span class="film-arrow">→</span><span class="film-node">Model 2 + time t</span><span class="film-arrow">→</span><span class="film-node accent">Concentration(t)</span></div><p class="film-footnote"><span class="lang-ko">R² > 0.9 · 평균 오차율 12% · 8배치 검증 / 추가 데이터 확보·배포 준비 중</span><span class="lang-en">R² > 0.9 · Mean error rate 12% · 8 validation batches / more data and deployment in progress</span></p></div>
 <div class="film-scene" id="scene-2" aria-hidden="true"><div class="film-kicker">03 / MODEL → TOOL</div><h1 class="film-title"><span class="lang-ko">모델을 넘어,<br><em>사용하는 도구로.</em></span><span class="lang-en">Beyond a model.<br><em>A tool people can use.</em></span></h1><p class="film-copy"><span class="lang-ko">AI 보조 개발로 물질수지 흐름도 자동 생성 웹 도구를 구축했습니다. 노드 기반 UI, 로컬 LLM·RAG, 사용자 로그와 차등 권한을 함께 구현했습니다.</span><span class="lang-en">Used AI-assisted development to build a material-balance flowchart web tool with a node-based UI, local LLM and RAG, user logs and differentiated access permissions.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Material Balance</span><span class="film-arrow">→</span><span class="film-node">Node-based UI</span><span class="film-arrow">→</span><span class="film-node accent">User Feedback</span></div><p class="film-footnote"><span class="lang-ko">프로토타입 · 사용자 피드백 수집 준비 중</span><span class="lang-en">Prototype · Preparing to gather user feedback</span></p></div>
-<nav class="scene-nav" aria-label="Introduction scenes"><button class="scene-step" aria-controls="scene-0" aria-pressed="true" onclick="selectScene(0)">01 / BACKGROUND</button><button class="scene-step" aria-controls="scene-1" aria-pressed="false" onclick="selectScene(1)">02 / PREDICTION</button><button class="scene-step" aria-controls="scene-2" aria-pressed="false" onclick="selectScene(2)">03 / APPLICATION</button></nav></section><div class="intro-actions"><button class="nav-next-btn" onclick="showPortfolioMode()"><span class="lang-ko">프로젝트와 경력 보기 →</span><span class="lang-en">Explore projects & experience →</span></button><a class="back-home-btn" href="mailto:lne383622@gmail.com"><span class="lang-ko">이메일 연락</span><span class="lang-en">Get in touch</span></a></div><p class="intro-note"><span class="lang-ko">공정 지식으로 문제를 정의하고, 모델링과 AI 보조 개발로 해결책을 구현합니다.</span><span class="lang-en">I define problems through process knowledge and build solutions through modeling and AI-assisted development.</span></p></main>
+</div>
+                    <div class="film-visual" aria-hidden="true">
+                        <span class="film-index">01</span>
+                        <svg class="process-art" viewBox="0 0 440 440" fill="none">
+                            <circle class="art-guide" cx="220" cy="220" r="183"/>
+                            <path class="art-guide" d="M22 220H418M220 22V418"/>
+                            <g class="art-orbit"><circle class="art-guide" cx="220" cy="220" r="160" stroke-dasharray="2 12"/><circle class="art-signal" cx="220" cy="60" r="3"/></g>
+                            <g class="art-orbit reverse"><path class="art-guide" d="M220 83a137 137 0 0 1 137 137M220 357A137 137 0 0 1 83 220"/><circle cx="83" cy="220" r="2" fill="#c4cee1"/></g>
+                            <g class="art-scene art-domain">
+                                <ellipse class="art-fine" cx="220" cy="220" rx="145" ry="68" transform="rotate(-35 220 220)" opacity=".6"/>
+                                <ellipse class="art-guide" cx="220" cy="220" rx="145" ry="68" transform="rotate(35 220 220)"/>
+                                <path class="art-wire" d="M96 157C160 110 314 154 344 283C278 330 125 282 96 157Z"/>
+                                <circle class="art-node" cx="220" cy="220" r="62"/>
+                                <text class="art-title" x="182" y="237">NL</text>
+                                <circle class="art-signal" cx="96" cy="157" r="4"/>
+                                <circle class="art-signal delayed" cx="344" cy="283" r="4"/>
+                                <text class="art-label" x="66" y="136">PROCESS</text>
+                                <text class="art-label" x="321" y="309">DATA</text>
+                                <text class="art-small" x="171" y="326">DOMAIN → MODEL</text>
+                            </g>
+                            <g class="art-scene art-prediction">
+                                <path class="art-guide" d="M100 123V316H347M100 256H347M100 196H347"/>
+                                <path class="art-fine art-reveal" d="M101 286C148 278 149 231 191 225S238 172 277 173S308 136 342 124"/>
+                                <path class="art-fine art-reveal" d="M101 296C144 285 167 263 199 260S248 215 276 212S314 184 342 180" opacity=".4"/>
+                                <g class="art-cursor"><path d="M112 123V316" stroke="#d3dcec" stroke-dasharray="3 6" opacity=".55"/><circle class="art-signal" cx="112" cy="284" r="4"/></g>
+                                <text class="art-label" x="101" y="104">CONCENTRATION(t)</text>
+                                <text class="art-small" x="238" y="338">TIME →</text>
+                                <text class="art-small" x="139" y="370">CONCEPTUAL CURVES</text>
+                            </g>
+                            <g class="art-scene art-application">
+                                <path class="art-wire" d="M92 220H167M273 145H323V295H273M220 181V220M220 220V259"/>
+                                <path class="art-fine art-reveal" d="M167 220H220V145H273M220 220V295H273"/>
+                                <rect class="art-node" x="63" y="197" width="58" height="46" rx="8"/>
+                                <rect class="art-node" x="189" y="122" width="62" height="46" rx="8"/>
+                                <rect class="art-node" x="189" y="272" width="62" height="46" rx="8"/>
+                                <circle class="art-node" cx="323" cy="220" r="26"/>
+                                <circle class="art-signal" cx="323" cy="220" r="5"/>
+                                <text class="art-label" x="80" y="225">IN</text>
+                                <text class="art-label" x="208" y="150">ML</text>
+                                <text class="art-label" x="205" y="300">UI</text>
+                                <text class="art-small" x="156" y="365">CONNECTED WORKFLOWS</text>
+                            </g>
+                        </svg>
+                    </div>
+</div><nav class="scene-nav" aria-label="Introduction scenes"><button class="scene-step" aria-controls="scene-0" aria-pressed="true" onclick="selectScene(0)">01 / BACKGROUND</button><button class="scene-step" aria-controls="scene-1" aria-pressed="false" onclick="selectScene(1)">02 / PREDICTION</button><button class="scene-step" aria-controls="scene-2" aria-pressed="false" onclick="selectScene(2)">03 / APPLICATION</button></nav></section><div class="intro-actions"><button class="nav-next-btn" onclick="showPortfolioMode()"><span class="lang-ko">프로젝트와 경력 보기 →</span><span class="lang-en">Explore projects & experience →</span></button><a class="back-home-btn" href="mailto:lne383622@gmail.com"><span class="lang-ko">이메일 연락</span><span class="lang-en">Get in touch</span></a></div><p class="intro-note"><span class="lang-ko">공정 지식으로 문제를 정의하고, 모델링과 AI 보조 개발로 해결책을 구현합니다.</span><span class="lang-en">I define problems through process knowledge and build solutions through modeling and AI-assisted development.</span></p></main>
 
         <div id="portfolio-view">
             <div class="tabs">
@@ -736,9 +827,11 @@
             const button = document.getElementById('motion-toggle');
             button.textContent = currentLang === 'ko' ? (motionPaused ? '재생' : '일시정지') : (motionPaused ? 'Play' : 'Pause');
             button.setAttribute('aria-pressed', String(motionPaused));
+            document.querySelector('.intro-film').classList.toggle('is-paused', motionPaused || document.hidden);
         }
         function scheduleScene() {
             clearTimeout(sceneTimer);
+            document.querySelector('.intro-film').classList.toggle('is-paused', motionPaused || document.hidden);
             if (!motionPaused && !document.hidden && !document.getElementById('mode-selection').hidden) {
                 sceneTimer = setTimeout(() => {
                     if (sceneIndex < 2) selectScene(sceneIndex + 1);
@@ -748,6 +841,8 @@
         }
         function selectScene(index) {
             sceneIndex = index;
+            document.querySelector('.intro-film').dataset.scene = String(index);
+            document.querySelector('.film-index').textContent = String(index + 1).padStart(2, '0');
             document.querySelectorAll('.film-scene').forEach((el, i) => {
                 el.classList.toggle('active', i === index);
                 el.setAttribute('aria-hidden', String(i !== index));
