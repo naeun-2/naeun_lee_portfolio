@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이나은 포트폴리오 | Naeun Lee Portfolio</title>
-    <meta name="description" content="Naeun Lee — Process Modeling Engineer and Data Scientist. Hybrid ML, MLOps, multimodal modeling and AI-assisted engineering tools.">
+    <title>이나은 | Naeun Lee — Data Science, ML &amp; Applied AI</title>
+    <meta name="description" content="Naeun Lee — Data Scientist working across machine learning and applied AI. Multimodal learning, regression, model validation, SHAP, data pipelines and local LLM/RAG applications.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -348,6 +348,18 @@
             }
             .flow-arrow { transform: rotate(90deg); }
         }
+
+        .profile-summary { font-size:1.05rem; line-height:1.85; }
+        .capability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:24px 0; padding:22px 0; border-block:1px solid var(--line); }
+        .capability-grid strong { display:block; font-family:var(--font-display); font-size:1rem; line-height:1.45; }
+        .capability-grid p { margin:9px 0 0; color:var(--ink-soft); font-size:.9rem; line-height:1.7; }
+        .tab-overview { margin:0 0 28px; color:var(--ink-soft); font-size:1rem; line-height:1.8; max-width:920px; }
+        .film-copy { font-size:1rem; }
+        @media (max-width:700px) {
+            .capability-grid { grid-template-columns:1fr; gap:20px; }
+            .info-grid { grid-template-columns:1fr; row-gap:8px; overflow-wrap:anywhere; }
+            .skill-badge { max-width:calc(100% - 8px); overflow-wrap:anywhere; }
+        }
     </style>
 </head>
 <body>
@@ -360,12 +372,13 @@
     <div class="container">
         
         <main id="mode-selection">
-            <div class="intro-topline"><span>NAEUN LEE / PORTFOLIO</span><span>PROCESS × DATA × APPLICATION</span></div>
+            <div class="intro-topline"><span>NAEUN LEE / PORTFOLIO</span><span>DATA SCIENCE × ML × APPLIED AI</span></div>
             <section class="intro-film" data-scene="0" aria-label="Naeun Lee introduction">
                 <div class="film-meta"><span class="film-label">NAEUN / IN MOTION</span><div class="film-controls"><button class="film-control" id="motion-toggle" onclick="toggleMotion()" aria-pressed="false"></button><button class="film-control" onclick="selectScene(0)">↺ <span class="lang-ko">처음부터</span><span class="lang-en">Replay</span></button></div></div>
-<div class="film-stage"><div class="film-scenes"><div class="film-scene active" id="scene-0" aria-hidden="false"><div class="film-kicker">01 / DOMAIN → DATA</div><h1 class="film-title"><span class="lang-ko">공정을 이해하고,<br><em>데이터로 답합니다.</em></span><span class="lang-en">Understanding processes.<br><em>Answering with data.</em></span></h1><p class="film-copy"><span class="lang-ko">이나은 · 공정모델링 엔지니어 / 데이터 사이언티스트<br>화공·바이오 도메인 지식과 머신러닝으로 제조 현장의 문제를 풉니다.</span><span class="lang-en">Naeun Lee · Process Modeling Engineer / Data Scientist<br>Connecting chemical and biological engineering with machine learning to solve manufacturing problems.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Chemical & Bio Engineering</span><span class="film-arrow">→</span><span class="film-node">Process Data</span><span class="film-arrow">→</span><span class="film-node accent">ML</span></div><p class="film-footnote">Ajou University → University of Nebraska–Lincoln → LanzaTech → CJ CheilJedang BIO</p></div>
-<div class="film-scene" id="scene-1" aria-hidden="true"><div class="film-kicker">02 / DATA → PREDICTION</div><h1 class="film-title"><span class="lang-ko">공정 조건에서<br><em>시간별 농도 예측까지.</em></span><span class="lang-en">From process conditions<br><em>to concentration over time.</em></span></h1><p class="film-copy"><span class="lang-ko">세 가지 지표별로 두 단계 모델을 연결하고, 데이터 관리부터 재학습·모델 이력·예측·SHAP 분석까지 웹에서 이어지도록 만들었습니다.</span><span class="lang-en">Built two-stage models for three indicators and connected data management, retraining, model history, prediction and SHAP analysis in a web platform.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Conditions → Model 1</span><span class="film-arrow">→</span><span class="film-node">Model 2 + time t</span><span class="film-arrow">→</span><span class="film-node accent">Concentration(t)</span></div><p class="film-footnote"><span class="lang-ko">R² > 0.9 · 평균 오차율 12% · 8배치 검증 / 추가 데이터 확보·배포 준비 중</span><span class="lang-en">R² > 0.9 · Mean error rate 12% · 8 validation batches / more data and deployment in progress</span></p></div>
-<div class="film-scene" id="scene-2" aria-hidden="true"><div class="film-kicker">03 / MODEL → TOOL</div><h1 class="film-title"><span class="lang-ko">모델을 넘어,<br><em>사용하는 도구로.</em></span><span class="lang-en">Beyond a model.<br><em>A tool people can use.</em></span></h1><p class="film-copy"><span class="lang-ko">AI 보조 개발로 물질수지 흐름도 자동 생성 웹 도구를 구축했습니다. 노드 기반 UI, 로컬 LLM·RAG, 사용자 로그와 차등 권한을 함께 구현했습니다.</span><span class="lang-en">Used AI-assisted development to build a material-balance flowchart web tool with a node-based UI, local LLM and RAG, user logs and differentiated access permissions.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Material Balance</span><span class="film-arrow">→</span><span class="film-node">Node-based UI</span><span class="film-arrow">→</span><span class="film-node accent">User Feedback</span></div><p class="film-footnote"><span class="lang-ko">프로토타입 · 사용자 피드백 수집 준비 중</span><span class="lang-en">Prototype · Preparing to gather user feedback</span></p></div>
+<div class="film-stage"><div class="film-scenes">
+<div class="film-scene active" id="scene-0" aria-hidden="false"><div class="film-kicker">DATA → MODELS</div><h1 class="film-title"><span class="lang-ko">데이터를 이해하고,<br><em>모델과 AI로 해결합니다.</em></span><span class="lang-en">Understand data.<br><em>Build useful ML &amp; AI.</em></span></h1><p class="film-copy"><span class="lang-ko">이나은 · Data Scientist · Machine Learning &amp; Applied AI<br>정형 데이터와 이미지를 분석하고, 예측 모델과 AI 애플리케이션을 만듭니다.</span><span class="lang-en">Naeun Lee · Data Scientist · Machine Learning &amp; Applied AI<br>I work with tabular and image data to build predictive models and practical AI applications.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Tabular &amp; Image Data</span><span class="film-arrow">→</span><span class="film-node">Machine Learning</span><span class="film-arrow">→</span><span class="film-node accent">Applied AI</span></div><p class="film-footnote"><span class="lang-ko">특징 설계 · 멀티모달 학습 · 해석 가능한 ML</span><span class="lang-en">Feature engineering · Multimodal learning · Interpretable ML</span></p></div>
+<div class="film-scene" id="scene-1" aria-hidden="true"><div class="film-kicker">MODELS → INSIGHT</div><h1 class="film-title"><span class="lang-ko">모델 설계부터,<br><em>검증과 해석까지.</em></span><span class="lang-en">From model design<br><em>to validation &amp; insight.</em></span></h1><p class="film-copy"><span class="lang-ko">두 단계 회귀 모델을 구축하고 배치 단위로 검증했습니다. 데이터 관리, 재학습, 모델 이력, 예측, SHAP 분석을 웹 플랫폼으로 연결했습니다.</span><span class="lang-en">Built a two-stage regression pipeline with batch-level validation, then connected data management, retraining, model history, prediction and SHAP analysis in a web platform.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Feature Engineering</span><span class="film-arrow">→</span><span class="film-node">Validation</span><span class="film-arrow">→</span><span class="film-node accent">SHAP</span></div><p class="film-footnote"><span class="lang-ko">최종 파이프라인 R² &gt; 0.9 · 평균 오차율 12% · 학습 23 / 검증 8배치 · 추가 데이터 확보·배포 준비 중</span><span class="lang-en">Final pipeline R² &gt; 0.9 · Mean error rate 12% · 23 training / 8 validation batches · More data and deployment in progress</span></p></div>
+<div class="film-scene" id="scene-2" aria-hidden="true"><div class="film-kicker">MODELS → APPLICATIONS</div><h1 class="film-title"><span class="lang-ko">예측을 넘어,<br><em>실용적인 AI 도구로.</em></span><span class="lang-en">Beyond predictions.<br><em>AI people can use.</em></span></h1><p class="film-copy"><span class="lang-ko">로컬 LLM과 코드 기반 RAG를 웹 워크플로우에 연결했습니다. 노드 기반 UI, 사용자 로그, 차등 권한을 갖춘 물질수지 도구를 AI 보조 개발로 구현했습니다.</span><span class="lang-en">Integrated a local LLM and codebase-grounded RAG into a web workflow. Used AI-assisted development to build a material-balance tool with a node-based UI, user logs and differentiated permissions.</span></p><div class="film-path" aria-hidden="true"><span class="film-node">Local LLM &amp; RAG</span><span class="film-arrow">→</span><span class="film-node">Web Workflows</span><span class="film-arrow">→</span><span class="film-node accent">User Access</span></div><p class="film-footnote"><span class="lang-ko">물질수지 도구 프로토타입 · 사용자 피드백 수집 준비 중</span><span class="lang-en">Material-balance tool prototype · Preparing to gather user feedback</span></p></div>
 </div>
                     <div class="film-visual" aria-hidden="true">
                         <span class="film-index">01</span>
@@ -382,16 +395,16 @@
                                 <text class="art-title" x="182" y="237">NL</text>
                                 <circle class="art-signal" cx="96" cy="157" r="4"/>
                                 <circle class="art-signal delayed" cx="344" cy="283" r="4"/>
-                                <text class="art-label" x="66" y="136">PROCESS</text>
-                                <text class="art-label" x="321" y="309">DATA</text>
-                                <text class="art-small" x="171" y="326">DOMAIN → MODEL</text>
+                                <text class="art-label" x="66" y="136">DATASETS</text>
+                                <text class="art-label" x="321" y="309">MODELS</text>
+                                <text class="art-small" x="171" y="326">DATA → MODELS</text>
                             </g>
                             <g class="art-scene art-prediction">
                                 <path class="art-guide" d="M100 123V316H347M100 256H347M100 196H347"/>
                                 <path class="art-fine art-reveal" d="M101 286C148 278 149 231 191 225S238 172 277 173S308 136 342 124"/>
                                 <path class="art-fine art-reveal" d="M101 296C144 285 167 263 199 260S248 215 276 212S314 184 342 180" opacity=".4"/>
                                 <g class="art-cursor"><path d="M112 123V316" stroke="#d3dcec" stroke-dasharray="3 6" opacity=".55"/><circle class="art-signal" cx="112" cy="284" r="4"/></g>
-                                <text class="art-label" x="101" y="104">CONCENTRATION(t)</text>
+                                <text class="art-label" x="101" y="104">PREDICTION(t)</text>
                                 <text class="art-small" x="238" y="338">TIME →</text>
                                 <text class="art-small" x="139" y="370">CONCEPTUAL CURVES</text>
                             </g>
@@ -404,25 +417,32 @@
                                 <circle class="art-node" cx="323" cy="220" r="26"/>
                                 <circle class="art-signal" cx="323" cy="220" r="5"/>
                                 <text class="art-label" x="80" y="225">IN</text>
-                                <text class="art-label" x="208" y="150">ML</text>
+                                <text class="art-label" x="208" y="150">RAG</text>
                                 <text class="art-label" x="205" y="300">UI</text>
                                 <text class="art-small" x="156" y="365">CONNECTED WORKFLOWS</text>
                             </g>
                         </svg>
                     </div>
-</div><nav class="scene-nav" aria-label="Introduction scenes"><button class="scene-step" aria-controls="scene-0" aria-pressed="true" onclick="selectScene(0)">01 / BACKGROUND</button><button class="scene-step" aria-controls="scene-1" aria-pressed="false" onclick="selectScene(1)">02 / PREDICTION</button><button class="scene-step" aria-controls="scene-2" aria-pressed="false" onclick="selectScene(2)">03 / APPLICATION</button></nav></section><div class="intro-actions"><button class="nav-next-btn" onclick="showPortfolioMode()"><span class="lang-ko">프로젝트와 경력 보기 →</span><span class="lang-en">Explore projects & experience →</span></button><a class="back-home-btn" href="mailto:lne383622@gmail.com"><span class="lang-ko">이메일 연락</span><span class="lang-en">Get in touch</span></a></div><p class="intro-note"><span class="lang-ko">공정 지식으로 문제를 정의하고, 모델링과 AI 보조 개발로 해결책을 구현합니다.</span><span class="lang-en">I define problems through process knowledge and build solutions through modeling and AI-assisted development.</span></p></main>
+</div><nav class="scene-nav" aria-label="Introduction scenes"><button class="scene-step" aria-controls="scene-0" aria-pressed="true" onclick="selectScene(0)">DATA SCIENCE</button><button class="scene-step" aria-controls="scene-1" aria-pressed="false" onclick="selectScene(1)">MACHINE LEARNING</button><button class="scene-step" aria-controls="scene-2" aria-pressed="false" onclick="selectScene(2)">APPLIED AI</button></nav></section><div class="intro-actions"><button class="nav-next-btn" onclick="showPortfolioMode()"><span class="lang-ko">프로젝트와 경력 보기 →</span><span class="lang-en">Explore projects & experience →</span></button><a class="back-home-btn" href="mailto:lne383622@gmail.com"><span class="lang-ko">이메일 연락</span><span class="lang-en">Get in touch</span></a></div><p class="intro-note"><span class="lang-ko">데이터에서 패턴을 찾고, 모델을 검증하고, ML과 AI를 사용할 수 있는 도구로 연결합니다.</span><span class="lang-en">I find patterns in data, validate models and turn ML and AI into practical tools.</span></p></main>
 
         <div id="portfolio-view">
             <div class="tabs">
                 <button id="tab-intro" class="tab-btn active" onclick="switchTab('intro')">About Naeun</button>
-                <button id="tab-model" class="tab-btn" onclick="switchTab('model')">Data-Driven Modeling</button>
-                <button id="tab-pipeline" class="tab-btn" onclick="switchTab('pipeline')">End-to-End Data Pipeline</button>
-                <button id="tab-personal" class="tab-btn" onclick="switchTab('personal')">Personal Project</button>
+                <button id="tab-model" class="tab-btn" onclick="switchTab('model')">Data Science &amp; ML</button>
+                <button id="tab-pipeline" class="tab-btn" onclick="switchTab('pipeline')">AI &amp; Data Platforms</button>
+                <button id="tab-personal" class="tab-btn" onclick="switchTab('personal')">Independent Projects</button>
                 <button id="tab-pub" class="tab-btn" onclick="switchTab('pub')">Research</button>
             </div>
 
             <div id="intro" class="tab-content active">
-                <h2>Introduction</h2>
+                <h2>Data Science &amp; Applied AI</h2>
+                <p class="intro-note profile-summary"><span class="lang-ko">정형 데이터와 이미지를 다루는 데이터 사이언티스트입니다. 회귀·멀티모달 딥러닝, 특징 설계, 모델 검증과 SHAP 해석을 수행하고, 재학습·예측 워크플로우와 로컬 LLM·RAG 애플리케이션을 구축합니다. 제조·바이오 분야에서 쌓은 경험을 바탕으로, 데이터와 모델을 실제 문제 해결에 연결합니다.</span><span class="lang-en">Data Scientist working across machine learning and applied AI. My work spans regression, multimodal learning, feature engineering, model validation and SHAP interpretation, alongside retraining and prediction workflows and local LLM/RAG applications. My manufacturing and biological engineering background provides experience turning domain-intensive problems into data and modeling workflows.</span></p>
+                <div class="capability-grid">
+ <div><strong>Predictive &amp; Multimodal ML</strong><p><span class="lang-ko">정형·이미지 데이터, 회귀, 특징 결합</span><span class="lang-en">Tabular and image data, regression, feature fusion</span></p></div>
+ <div><strong>Validation &amp; Interpretation</strong><p><span class="lang-ko">배치 단위 검증, 오차 평가, SHAP</span><span class="lang-en">Batch-level validation, error evaluation, SHAP</span></p></div>
+ <div><strong>Applied AI &amp; ML Workflows</strong><p><span class="lang-ko">로컬 LLM·RAG, 재학습, 모델 이력</span><span class="lang-en">Local LLM/RAG, retraining, model history</span></p></div>
+</div>
+                <h3>Profile</h3>
                 <div class="info-grid">
                     <div class="info-label"><span class="lang-ko">이름</span><span class="lang-en">Name</span></div>
                     <div><span class="lang-ko">이나은</span><span class="lang-en">Naeun Lee</span></div>
@@ -433,31 +453,24 @@
                     <div class="info-label">LinkedIn</div>
                     <div><a href="https://www.linkedin.com/in/naeun-lee-782aab1a2/" target="_blank" rel="noopener noreferrer">linkedin.com/in/naeun-lee</a></div>
                     
+                    <div class="info-label">Focus</div>
+                    <div>Data Science · Machine Learning · Applied AI</div>
                     <div class="info-label"><span class="lang-ko">현재 직장</span><span class="lang-en">Current Company</span></div>
                     <div>CJ CheilJedang BIO (Suwon, South Korea)</div>
                     
-                    <div class="info-label"><span class="lang-ko">직무</span><span class="lang-en">Role</span></div>
-                    <div>Process Modeling Engineer (Data Scientist / ML Engineer)</div>
+                    <div class="info-label"><span class="lang-ko">공식 직무명</span><span class="lang-en">Official role</span></div>
+                    <div>Process Modeling Engineer</div>
                     
-                    <div class="info-label"><span class="lang-ko">총 경력</span><span class="lang-en">Total Experience</span></div>
+                    <div class="info-label"><span class="lang-ko">현 직무 경력</span><span class="lang-en">Current-role Tenure</span></div>
                     <div id="calculated-experience" style="font-weight: bold; color: #0066cc;">-</div>
                 </div>
 
-                <h3>Summary</h3><p class="intro-note"><span class="lang-ko">공정모델링 엔지니어이자 데이터 사이언티스트로, 화공·바이오 도메인 지식을 바탕으로 예측 모델과 데이터 파이프라인을 구축합니다. 멀티모달 딥러닝, 수치 최적화 경험에 AI 보조 개발을 결합하여 모델을 재학습·분석 가능한 웹 도구로 연결합니다.</span><span class="lang-en">Process Modeling Engineer and Data Scientist building predictive models and data pipelines with a background in chemical and biological engineering. Combines multimodal deep learning and numerical optimization with AI-assisted development to turn models into web tools for retraining and analysis.</span></p><h3>Skills</h3>
-                <div class="skill-category">
-                    <div class="skill-category-title">Languages & Libraries</div>
-                    <span class="skill-badge">Git</span><span class="skill-badge">Python</span><span class="skill-badge">Pandas</span><span class="skill-badge">Numpy</span><span class="skill-badge">Scikit-learn</span>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-category-title">Deep Learning & Computer Vision</div>
-                    <span class="skill-badge">PyTorch</span><span class="skill-badge">CNN</span><span class="skill-badge">Multimodal Architecture</span><span class="skill-badge">Computer Vision</span>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-category-title">Optimization & Mathematics</div>
-                    <span class="skill-badge">Linear Programming</span><span class="skill-badge">CPLEX</span><span class="skill-badge">Numerical Optimization</span><span class="skill-badge">Flux Balance Analysis (FBA)</span>
-                </div>
-
-                <div class="skill-category"><div class="skill-category-title">ML Platforms & AI-assisted Development</div><span class="skill-badge">MLOps</span><span class="skill-badge">SHAP</span><span class="skill-badge">Local LLM</span><span class="skill-badge">RAG</span></div>
+                <h3>Skills</h3>
+                <div class="skill-category"><div class="skill-category-title">Data Science &amp; Predictive Modeling</div><span class="skill-badge">Python</span><span class="skill-badge">SQL</span><span class="skill-badge">Pandas</span><span class="skill-badge">NumPy</span><span class="skill-badge">Scikit-learn</span><span class="skill-badge">Regression</span><span class="skill-badge">Feature Engineering</span></div>
+                <div class="skill-category"><div class="skill-category-title">Deep Learning &amp; Multimodal Data</div><span class="skill-badge">PyTorch</span><span class="skill-badge">CNN</span><span class="skill-badge">Computer Vision</span><span class="skill-badge">Multimodal Learning</span></div>
+                <div class="skill-category"><div class="skill-category-title">Model Evaluation &amp; Interpretation</div><span class="skill-badge">Batch-level Validation</span><span class="skill-badge">Error Analysis</span><span class="skill-badge">SHAP</span></div>
+                <div class="skill-category"><div class="skill-category-title">Applied AI &amp; ML Platforms</div><span class="skill-badge">Local LLM</span><span class="skill-badge">RAG</span><span class="skill-badge">MLOps Workflows</span><span class="skill-badge">API Integration</span><span class="skill-badge">Git</span></div>
+                <div class="skill-category"><div class="skill-category-title">Optimization &amp; Mathematical Modeling</div><span class="skill-badge">Linear Programming</span><span class="skill-badge">CPLEX</span><span class="skill-badge">Numerical Optimization</span><span class="skill-badge">Flux Balance Analysis (FBA)</span></div>
                 <hr class="section-divider">
 
                 <h3 style="margin-top:0;">Experiences</h3>
@@ -469,18 +482,8 @@
                     </div>
                     <div class="exp-company">CJ CheilJedang <span style="font-weight:normal; color:#666; font-size:0.9rem;">(Suwon, South Korea)</span></div>
                     
-                    <div class="lang-ko"><div class="exp-bullet">AI 보조 개발로 세 지표의 시간별 농도를 예측하는 두 단계 ML 모델과 재학습·모델 이력·SHAP 분석 웹 플랫폼 구축. 31배치 중 8배치 검증에서 최종 예측 R² > 0.9, 평균 오차율 12%; 추가 데이터 확보 및 배포 준비 중.</div><div class="exp-bullet">물질수지 흐름도 자동 생성 웹 프로토타입 구축. 노드 기반 UI, 코드 기반 로컬 LLM·RAG, 사용자 로그 및 차등 권한 구현; 사용자 피드백 수집 준비 중.</div>
-                        <div class="exp-bullet">컴퓨터 비전(이미지 데이터)과 고차원 정형 데이터(Tabular)의 특징을 결합하여 연속형 타겟 변수를 예측하는 엔드투엔드 멀티모달 딥러닝 모델(R-squared > 0.9)을 개발하여 품질 관리를 획기적으로 자동화함.</div>
-                        <div class="exp-bullet">전 세계 글로벌 공장에 걸친 과거 공정 데이터를 수집 및 통합하는 자동화 데이터 파이프라인을 구축하여 전사적 디지털 전환(Digital Transformation)을 주도함.</div>
-                        <div class="exp-bullet">실시간 스트리밍 멀티변량 데이터를 처리하는 실시간 이상감지 프레임워크 및 제약 기반 최적화 도구를 개발하여 시스템 다운타임을 줄이고 운영 수율을 극대화함.</div>
-                        <div class="exp-bullet">복잡한 수치 시뮬레이션과 워크플로우를 자동화하는 객체지향 Python 플랫폼을 설계하여 수동 데이터 입력 오류를 완벽하게 제거하고 부서 간 팀 생산성을 가속화함.</div>
-                    </div>
-                    <div class="lang-en"><div class="exp-bullet">Used AI-assisted development to build two-stage concentration models for three indicators and a web platform for retraining, model history and SHAP analysis. Final pipeline validation on 8 of 31 batches: R² > 0.9, mean error rate 12%; collecting more data and preparing deployment.</div><div class="exp-bullet">Built a material-balance flowchart web prototype with a node-based UI, codebase-grounded local LLM and RAG, user logs and differentiated permissions; preparing for user feedback.</div>
-                        <div class="exp-bullet">Developed an end-to-end multi-modal deep learning model (R-squared > 0.9) combining computer vision (image data) and high-dimensional tabular features to predict continuous target variables, significantly automating quality control.</div>
-                        <div class="exp-bullet">Engineered an automated data pipeline to aggregate historical process data across global plants, driving company-wide digital transformation.</div>
-                        <div class="exp-bullet">Engineered a real-time anomaly detection framework and constraint-based optimization tools for live streaming multivariate data, reducing system downtime and maximizing operational yield.</div>
-                        <div class="exp-bullet">Architected an object-oriented Python platform to automate complex numerical simulations and workflows, eliminating manual data entry errors and accelerating cross-functional team productivity.</div>
-                    </div>
+                    <div class="lang-ko"><div class="exp-bullet">이미지와 정형 피처를 결합한 멀티모달 딥러닝 회귀 모델로 제품 함량 예측(R² &gt; 0.9). 이미지 전처리, 특징 추출, 피처 결합과 모델 개발 수행.</div><div class="exp-bullet">세 지표의 두 단계 회귀 파이프라인과 재학습·모델 이력·예측·SHAP 분석 웹 플랫폼 구축. 총 31배치를 학습 23·검증 8배치로 분리. 검증 8배치에서 최종 예측 R² &gt; 0.9, 평균 오차율 12%; 추가 데이터 확보 및 배포 준비 중.</div><div class="exp-bullet">물질수지 웹 도구에 로컬 LLM·코드 기반 RAG, 노드 UI, 사용자 로그 및 차등 권한을 구현. AI 보조 개발로 구축한 프로토타입이며 사용자 피드백 수집 준비 중.</div><div class="exp-bullet">글로벌 공장의 과거·실시간 데이터에 접근하는 API 기반 파이프라인과 분석·보고서 자동화 워크플로우 구축.</div><div class="exp-bullet">다변량 데이터 분석, 제약 기반 최적화, 객체지향 Python 수치 시뮬레이션과 워크플로우 자동화 도구 개발.</div></div>
+                    <div class="lang-en"><div class="exp-bullet">Developed multimodal deep learning regression models combining images and tabular features to predict product content (R² &gt; 0.9), covering image preprocessing, feature extraction, feature fusion and model development.</div><div class="exp-bullet">Built two-stage regression pipelines for three indicators and a web platform for retraining, model history, prediction and SHAP analysis. Trained on 23 batches and evaluated the final pipeline on 8 validation batches (31 total): R² &gt; 0.9, mean error rate 12%; collecting additional data and preparing deployment.</div><div class="exp-bullet">Integrated a local LLM, codebase-grounded RAG, node-based UI, user logs and differentiated permissions into a material-balance web tool. Built with AI-assisted development; prototype preparing for user feedback.</div><div class="exp-bullet">Built API-integrated pipelines for historical and real-time plant data, with analysis and automated reporting workflows.</div><div class="exp-bullet">Developed multivariate data analysis, constraint-based optimization and object-oriented Python tools for numerical simulation and workflow automation.</div></div>
                 </div>
 
                 <div class="exp-card">
@@ -490,16 +493,8 @@
                     </div>
                     <div class="exp-company">LanzaTech <span style="font-weight:normal; color:#666; font-size:0.9rem;">(Skokie, IL, USA)</span></div>
                     
-                    <div class="lang-ko">
-                        <div class="exp-bullet">선형계획법(Linear Programming) 및 수치 최적화 기법을 활용하여 복잡한 네트워크 및 그래프 기반 모델을 개발 및 최적화함으로써 고객 파트너십을 위한 고효율 경로를 발굴함.</div>
-                        <div class="exp-bullet">플럭스 밸런스 분석(Flux Balance Analysis, FBA) 및 앙상블 통계 학습을 적용하여 대사 파이프라인을 큐레이션하고 제품 타당성 조사를 수행함.</div>
-                        <div class="exp-bullet">데이터 기반 앙상블 학습을 활용한 자동화 예측 파이프라인을 설계하여 모델 큐레이션 효율성을 비약적으로 높였으며, 기본 베이스라인 방식 대비 예측 정확도를 크게 개선함.</div>
-                    </div>
-                    <div class="lang-en">
-                        <div class="exp-bullet">Developed and optimized complex network and graph-based models utilizing linear programming and numerical optimization techniques to identify high-efficiency pathways for client partnerships.</div>
-                        <div class="exp-bullet">Applied Flux Balance Analysis (FBA) and ensemble statistical learning to curate metabolic pipelines and perform product feasibility studies.</div>
-                        <div class="exp-bullet">Designed an automated predictive pipeline utilizing data-driven ensemble learning, drastically accelerating model curation efficiency and improving prediction accuracy over baseline methods.</div>
-                    </div>
+                    <div class="lang-ko"><div class="exp-bullet">선형계획법과 수치 최적화를 활용한 네트워크 모델 개발 및 최적화. 대사 네트워크에서 제품 생산 경로와 수율을 분석.</div><div class="exp-bullet">FBA 및 데이터 기반 앙상블 통계 학습을 활용한 모델 큐레이션, 예측 파이프라인 및 제품 타당성 연구 수행.</div></div>
+                    <div class="lang-en"><div class="exp-bullet">Developed and optimized network models using linear programming and numerical optimization to analyze production pathways and yields in metabolic networks.</div><div class="exp-bullet">Applied FBA and data-driven ensemble statistical learning to model curation, predictive pipelines and product feasibility studies.</div></div>
                 </div>
 
                 <h3>Education</h3>
@@ -530,17 +525,18 @@
             </div>
 
             <div id="model" class="tab-content">
-                <h2>Data-Driven Modeling</h2>
-<article class="proj-card"><div class="proj-header"><div class="proj-title">Two-Stage Hybrid ML & MLOps Platform</div><span class="proj-period">AI-assisted development</span></div><p class="proj-summary"><span class="lang-ko">공정 조건을 입력받아 세 가지 지표의 시간별 농도를 예측하는 모델과 웹 플랫폼</span><span class="lang-en">A web platform and models predicting concentration over time for three indicators from process conditions</span></p><div class="proj-section"><span class="proj-label">Architecture</span><p class="proj-text"><span class="lang-ko">공정 조건 → Model 1 → Model 2의 입력 예측 → 시간별 농도 데이터로 구축한 회귀 모델(Model 2) → 시간 t의 농도 예측. 세 지표 각각에 대해 두 단계 모델을 구성했습니다.</span><span class="lang-en">Process conditions → Model 1 → predicted inputs for Model 2 → regression model trained on concentration-over-time data → concentration at time t. Built a separate two-stage model for each of three indicators.</span></p></div><div class="proj-section"><span class="proj-label">Implementation</span><p class="proj-text"><span class="lang-ko">AI 보조 개발로 데이터 관리, 모델 추가학습, 모델 이력 관리, 예측, SHAP 분석을 연결한 엔드투엔드 웹 플랫폼을 구축했습니다.</span><span class="lang-en">Used AI-assisted development to build an end-to-end web platform connecting data management, model retraining, model history, prediction and SHAP analysis.</span></p></div><div class="proj-section"><span class="proj-label">Results & Status</span><p class="proj-text"><span class="lang-ko">총 31배치를 학습 23배치·검증 8배치로 분리했습니다. 두 모델을 연결한 최종 시간 t의 예측 농도와 실제 농도를 비교한 검증 결과 R² > 0.9, 평균 오차율 12%. 추가학습을 위한 데이터를 확보 중이며 배포 준비 중입니다.</span><span class="lang-en">Split 31 batches into 23 training and 8 validation batches. Validation compares the combined pipeline’s final predicted concentration with the actual concentration at time t: R² > 0.9 and mean error rate 12%. Collecting additional data for further training; deployment is in progress.</span></p></div><div class="tech-tags"><span class="tech-tag">Hybrid ML</span><span class="tech-tag">Regression</span><span class="tech-tag">MLOps</span><span class="tech-tag">SHAP</span><span class="tech-tag">Git</span></div></article>
+                <h2>Data Science &amp; Machine Learning</h2>
+                <p class="tab-overview"><span class="lang-ko">회귀, 멀티모달 학습, 특징 설계와 제약 기반 최적화. 각 사례에서 데이터·모델 구조·검증 결과를 설명합니다. 적용 분야는 제조·바이오이며, 핵심 접근은 다른 데이터 문제에도 활용할 수 있는 모델링 역량입니다.</span><span class="lang-en">Regression, multimodal learning, feature engineering and constrained optimization. These cases explain the data, modeling choices and evaluation results. Manufacturing and biological systems provide the application context for the modeling methods.</span></p>
+<article class="proj-card"><div class="proj-header"><div class="proj-title">Sequential Regression &amp; ML Lifecycle Platform</div><span class="proj-period">AI-assisted development</span></div><p class="proj-summary"><span class="lang-ko">순차적으로 연결한 두 단계 회귀 모델, 배치 단위 검증, SHAP 분석 및 재학습 워크플로우. 적용 사례: 공정 조건에 따른 세 지표의 시간별 농도 예측.</span><span class="lang-en">A two-stage regression pipeline with batch-level validation, SHAP interpretation and retraining workflows. Application: concentration-over-time prediction for three indicators from process conditions.</span></p><div class="proj-section"><span class="proj-label">Architecture</span><p class="proj-text"><span class="lang-ko">공정 조건 → Model 1 → Model 2의 입력 예측 → 시간별 농도 데이터로 구축한 회귀 모델(Model 2) → 시간 t의 농도 예측. 세 지표 각각에 대해 두 단계 모델을 구성했습니다.</span><span class="lang-en">Process conditions → Model 1 → predicted inputs for Model 2 → regression model trained on concentration-over-time data → concentration at time t. Built a separate two-stage model for each of three indicators.</span></p></div><div class="proj-section"><span class="proj-label">Implementation</span><p class="proj-text"><span class="lang-ko">AI 보조 개발로 데이터 관리, 모델 추가학습, 모델 이력 관리, 예측, SHAP 분석을 연결한 엔드투엔드 웹 플랫폼을 구축했습니다.</span><span class="lang-en">Used AI-assisted development to build an end-to-end web platform connecting data management, model retraining, model history, prediction and SHAP analysis.</span></p></div><div class="proj-section"><span class="proj-label">Results & Status</span><p class="proj-text"><span class="lang-ko">총 31배치를 학습 23배치·검증 8배치로 분리했습니다. 두 모델을 연결한 최종 시간 t의 예측 농도와 실제 농도를 비교한 검증 결과 R² > 0.9, 평균 오차율 12%. 추가학습을 위한 데이터를 확보 중이며 배포 준비 중입니다.</span><span class="lang-en">Split 31 batches into 23 training and 8 validation batches. Validation compares the combined pipeline’s final predicted concentration with the actual concentration at time t: R² > 0.9 and mean error rate 12%. Collecting additional data for further training; deployment is in progress.</span></p></div><div class="tech-tags"><span class="tech-tag">Hybrid ML</span><span class="tech-tag">Regression</span><span class="tech-tag">MLOps</span><span class="tech-tag">SHAP</span><span class="tech-tag">Git</span></div></article>
 
 
                 <div class="proj-card">
                     <div class="proj-header">
-                        <div class="proj-title-wrap"><span class="proj-icon">🔬</span><span class="proj-title">Multi-Modal Image Analysis Modeling</span></div>
+                        <div class="proj-title-wrap"><span class="proj-icon">🔬</span><span class="proj-title">Multimodal Learning: Images &amp; Tabular Data</span></div>
                         <div class="proj-period">Jan 2025 - Present</div>
                     </div>
-                    <p class="proj-summary lang-ko">현미경 이미지 분석을 기반으로 제품 함량을 예측하는 딥러닝 모델 개발</p>
-                    <p class="proj-summary lang-en">Deep learning model that predicts product content from microscope image analysis</p>
+                    <p class="proj-summary lang-ko">이미지·정형 피처를 결합하는 멀티모달 딥러닝 회귀. 적용 사례: 현미경 이미지 기반 제품 함량 예측.</p>
+                    <p class="proj-summary lang-en">Multimodal deep learning regression combining images and engineered tabular features. Application: predicting product content from microscopy.</p>
 
                     <div class="proj-section">
                         <span class="proj-label">Problem</span>
@@ -566,16 +562,16 @@
                         <span class="stat-badge">R² ≈ 0.95</span>
                         <span class="stat-badge">+20% vs. single-modal model</span>
                         <span class="stat-badge">Lead time: days → minutes</span>
-                    </div>
+                    </div><div class="tech-tags"><span class="tech-tag">Feature Fusion</span><span class="tech-tag">Image Preprocessing</span><span class="tech-tag">Regression</span><span class="tech-tag">PyTorch</span></div>
                 </div>
 
                 <div class="proj-card">
                     <div class="proj-header">
-                        <div class="proj-title-wrap"><span class="proj-icon">⚙️</span><span class="proj-title">Flexible Manufacturing Process Optimization</span></div>
+                        <div class="proj-title-wrap"><span class="proj-icon">⚙️</span><span class="proj-title">Constraint-Based Optimization &amp; Decision Modeling</span></div>
                         <div class="proj-period">Oct 2024 - Aug 2025</div>
                     </div>
-                    <p class="proj-summary lang-ko">생산량, 수율, 수요 및 재고를 고려해 단일 라인의 매출이익을 극대화하는 가변형 제조공정 최적화 모델 개발에 참여</p>
-                    <p class="proj-summary lang-en">Contributed to a flexible manufacturing process optimization model that maximizes a single production line's operating margin under production volume, yield, demand, and inventory constraints</p>
+                    <p class="proj-summary lang-ko">수요·재고·수율·비용 모델을 결합한 제약 기반 최적화 모델 개발에 참여. 적용 사례: 제조공정 생산계획의 시뮬레이션 기반 의사결정.</p>
+                    <p class="proj-summary lang-en">Contributed to constrained optimization combining demand, inventory, yield and cost models. Application: simulation-based decision support for manufacturing plans.</p>
 
                     <div class="proj-section">
                         <span class="proj-label">Problem</span>
@@ -600,16 +596,16 @@
                     <div class="stat-badges">
                         <span class="stat-badge">+30% margin vs. historical plan</span>
                         <span class="stat-badge">Bonmin-based solver</span>
-                    </div>
+                    </div><div class="tech-tags"><span class="tech-tag">Constrained Optimization</span><span class="tech-tag">Numerical Modeling</span><span class="tech-tag">Bonmin</span><span class="tech-tag">Simulation</span></div>
                 </div>
 
                 <div class="proj-card">
                     <div class="proj-header">
-                        <div class="proj-title-wrap"><span class="proj-icon">📈</span><span class="proj-title">Real-Time Process Indicator Prediction</span></div>
+                        <div class="proj-title-wrap"><span class="proj-icon">📈</span><span class="proj-title">Real-Time Regression &amp; Feature Engineering</span></div>
                         <div class="proj-period">Feb 2025 - Jul 2025</div>
                     </div>
-                    <p class="proj-summary lang-ko">화학 반응에 의해 변화하는 농도를 실시간으로 예측할 수 있는 ML 모델 구축</p>
-                    <p class="proj-summary lang-en">ML model that predicts, in real time, reaction-driven concentration changes during processing</p>
+                    <p class="proj-summary lang-ko">실시간 측정 데이터의 특징 설계와 회귀 모델링. 적용 사례: 온도·pH·전도도 데이터로 변화하는 농도 예측.</p>
+                    <p class="proj-summary lang-en">Feature engineering and regression on real-time sensor data. Application: concentration prediction from temperature, pH and conductivity.</p>
 
                     <div class="proj-section">
                         <span class="proj-label">Problem</span>
@@ -628,7 +624,7 @@
                     </div>
                     <div class="stat-badges">
                         <span class="stat-badge">R² ≈ 0.98</span>
-                    </div>
+                    </div><div class="tech-tags"><span class="tech-tag">Feature Engineering</span><span class="tech-tag">Sensor Data</span><span class="tech-tag">Regression</span></div>
                 </div>
 
                 <div class="nav-btn-container">
@@ -638,8 +634,9 @@
             </div>
 
             <div id="pipeline" class="tab-content">
-                <h2>End-to-End Data Analysis Pipeline</h2>
-<article class="proj-card"><div class="proj-header"><div class="proj-title">Material Balance Flowchart Web Tool</div><span class="proj-period">AI-assisted development</span></div><p class="proj-summary"><span class="lang-ko">물질수지 흐름도를 자동 생성하는 웹 프로토타입</span><span class="lang-en">A web prototype that automatically generates material-balance flowcharts</span></p><div class="proj-section"><span class="proj-label">Implementation</span><p class="proj-text"><span class="lang-ko">AI 보조 개발로 웹 도구를 구축하고, n8n 스타일의 노드 기반 UI로 물질수지 흐름을 다루는 사용자 경험을 개선했습니다.</span><span class="lang-en">Built the web tool with AI-assisted development and improved the flowchart workflow with an n8n-inspired node-based UI.</span></p></div><div class="proj-section"><span class="proj-label">LLM & Access</span><p class="proj-text"><span class="lang-ko">코드 내용을 참조하는 로컬 LLM·RAG를 적용하고, 사용자 로그 기록과 사용자별 차등 권한을 구현했습니다.</span><span class="lang-en">Integrated a local LLM with RAG over the codebase, user activity logs and differentiated access permissions.</span></p></div><div class="proj-section"><span class="proj-label">Status</span><p class="proj-text"><span class="lang-ko">현재 프로토타입 단계로 사용자 반응을 수집하기 위한 과정을 진행 중입니다.</span><span class="lang-en">Currently a prototype; preparing to collect user feedback.</span></p></div><div class="tech-tags"><span class="tech-tag">Material Balance</span><span class="tech-tag">Node-based UI</span><span class="tech-tag">Local LLM</span><span class="tech-tag">RAG</span><span class="tech-tag">Access Control</span><span class="tech-tag">Git</span></div></article>
+                <h2>Applied AI &amp; Data Platforms</h2>
+                <p class="tab-overview"><span class="lang-ko">로컬 LLM·RAG 애플리케이션과 데이터 접근·분석·모델 운영 워크플로우를 구축한 경험입니다. 각 사례의 프로토타입·배포 준비 상태를 함께 표시했습니다.</span><span class="lang-en">Local LLM/RAG applications and workflows for data access, analysis and model operations. Each case identifies its prototype or rollout status.</span></p>
+<article class="proj-card"><div class="proj-header"><div class="proj-title">Workflow Application with Local LLM &amp; RAG</div><span class="proj-period">AI-assisted development</span></div><p class="proj-summary"><span class="lang-ko">로컬 LLM·코드 기반 RAG, 노드 UI와 사용자 접근 제어를 갖춘 웹 프로토타입. 적용 사례: 물질수지 흐름도 자동 생성.</span><span class="lang-en">A web prototype combining a local LLM, codebase-grounded RAG, a node-based UI and user access controls. Application: automated material-balance flowcharts.</span></p><div class="proj-section"><span class="proj-label">Implementation</span><p class="proj-text"><span class="lang-ko">AI 보조 개발로 웹 도구를 구축하고, n8n 스타일의 노드 기반 UI로 물질수지 흐름을 다루는 사용자 경험을 개선했습니다.</span><span class="lang-en">Built the web tool with AI-assisted development and improved the flowchart workflow with an n8n-inspired node-based UI.</span></p></div><div class="proj-section"><span class="proj-label">LLM & Access</span><p class="proj-text"><span class="lang-ko">코드 내용을 참조하는 로컬 LLM·RAG를 적용하고, 사용자 로그 기록과 사용자별 차등 권한을 구현했습니다.</span><span class="lang-en">Integrated a local LLM with RAG over the codebase, user activity logs and differentiated access permissions.</span></p></div><div class="proj-section"><span class="proj-label">Status</span><p class="proj-text"><span class="lang-ko">현재 프로토타입 단계로 사용자 반응을 수집하기 위한 과정을 진행 중입니다.</span><span class="lang-en">Currently a prototype; preparing to collect user feedback.</span></p></div><div class="tech-tags"><span class="tech-tag">Material Balance</span><span class="tech-tag">Node-based UI</span><span class="tech-tag">Local LLM</span><span class="tech-tag">RAG</span><span class="tech-tag">Access Control</span><span class="tech-tag">Git</span></div></article>
 
 
                 <div class="flow-diagram">
@@ -654,11 +651,11 @@
 
                 <div class="proj-card">
                     <div class="proj-header">
-                        <div class="proj-title-wrap"><span class="proj-icon">🗄️</span><span class="proj-title">Real-Time Data Analysis Pipeline</span></div>
+                        <div class="proj-title-wrap"><span class="proj-icon">🗄️</span><span class="proj-title">API-Integrated Data &amp; Analytics Pipeline</span></div>
                         <div class="proj-period">Jan 2026 - Present</div>
                     </div>
-                    <p class="proj-summary lang-ko">과거 및 실시간 데이터를 조회·분석할 수 있는 엔드투엔드 파이프라인 구축</p>
-                    <p class="proj-summary lang-en">Built an end-to-end pipeline for querying and analyzing both historical and real-time data</p>
+                    <p class="proj-summary lang-ko">API 기반 데이터 수집·통합, 과거·실시간 조회, 분석·보고서 자동화. 적용 사례: 글로벌 공장 데이터 접근.</p>
+                    <p class="proj-summary lang-en">API-based data ingestion and integration, historical and real-time querying, analysis and automated reporting. Application: access to global plant data.</p>
 
                     <div class="proj-section">
                         <span class="proj-label">Problem</span>
@@ -692,11 +689,12 @@
             </div>
 
             <div id="personal" class="tab-content">
-                <h2>Personal Project</h2>
+                <h2>Independent Data Projects</h2>
+                <p class="tab-overview"><span class="lang-ko">금융 데이터 수집·다중 지표 랭킹과 API·클라우드 자동화를 탐색한 개인 프로젝트입니다. 업무 외의 데이터와 도구에도 같은 분석·개발 접근을 적용했습니다.</span><span class="lang-en">Personal projects exploring financial data collection, multi-factor ranking, APIs and cloud automation beyond my professional application domain.</span></p>
 
                 <div class="proj-card">
                     <div class="proj-header">
-                        <div class="proj-title-wrap"><span class="proj-icon">💹</span><span class="proj-title">Stock Quant Screening Algorithm</span></div>
+                        <div class="proj-title-wrap"><span class="proj-icon">💹</span><span class="proj-title">Financial Data Analysis &amp; Multi-Factor Ranking</span></div>
                     </div>
                     <p class="proj-summary lang-ko">재무제표 분석을 기반으로 저평가된 주식을 추출하는 알고리즘 구축</p>
                     <p class="proj-summary lang-en">Built an algorithm that screens undervalued stocks based on financial-statement analysis</p>
@@ -721,7 +719,7 @@
 
                 <div class="proj-card">
                     <div class="proj-header">
-                        <div class="proj-title-wrap"><span class="proj-icon">🪙</span><span class="proj-title">Crypto Cloud Auto-Trading Pipeline</span></div>
+                        <div class="proj-title-wrap"><span class="proj-icon">🪙</span><span class="proj-title">API-Driven Cloud Automation</span></div>
                     </div>
                     <p class="proj-summary lang-ko">규칙 기반 로직으로 24시간 자동 매매되는 암호화폐 투자 파이프라인 구축</p>
                     <p class="proj-summary lang-en">Built a rule-based, 24/7 automated cryptocurrency trading pipeline</p>
